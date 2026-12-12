@@ -34,6 +34,7 @@
 | [`haiku-5.5/`](haiku-5.5/) | Claude Haiku 5.5 | 同上 | 1 | 无 |
 | [`gpt-6-astra/`](gpt-6-astra/) | GPT-6 Astra | Codex CLI，额度中断后在原会话续跑 | 1（续跑一次） | 有，两处渲染修复 |
 | [`gpt-6-2-astra/`](gpt-6-2-astra/) | GPT-6.2 Astra | Codex 参照原画分图布景，用 Chrome 离线截图自查 | 1 | 无 |
+| [`gpt-6-3-astra/`](gpt-6-3-astra/) | GPT-6.3 Astra | Codex 按合并提示词独立建模，Chrome 断网截图自查 | 1 | 无 |
 | [`gemini-4-hydrogen/`](gemini-4-hydrogen/) | Gemini 4 Hydrogen | Google AI Studio 应用构建，有运行环境，自己截图自查 | 1 | 无 |
 | [`gemini-4-carbon/`](gemini-4-carbon/) | Gemini 4 Carbon | Google AI Studio 应用构建，有运行环境 | 1 | 无（单页由它的构建脚本重新打包） |
 | [`deepseek/`](deepseek/) | DeepSeek（网页版，版本号不详） | chat.deepseek.com 对话，没有运行环境 | 13 | 有，补一个缺失的几何体 |
@@ -189,6 +190,14 @@ Astra 使用 Codex CLI 和 High 推理强度，输入为合并版 `PROMPT.md` �
 Codex 按 `PROMPT.md` 对照 `ref/` 的十六张分图布景。打开页面时，镜头停在虹桥；点击底部的原画缩略图，可以向右到郊野，向左进城。在仓库根目录运行 `python3 gpt-6-2-astra/build.py` 可从模块源码重建离线单页。
 
 三个段落都在 Chrome 断网模式下打开并截图检查。[郊野春色](gpt-6-2-astra/preview/country.jpg) · [汴河虹桥](gpt-6-2-astra/preview/bridge.jpg) · [城门街市](gpt-6-2-astra/preview/city.jpg)
+
+### GPT-6.3 Astra
+
+[打开三维长卷](gpt-6-3-astra/index.html)。初始镜头停在虹桥，沿底部原画向右可到郊野，向左可到城门。近看时会隐藏挡住视线的前排房屋。场景按原画分段近似布置，人物动作采用循环动画。
+
+在仓库根目录运行 `python3 gpt-6-3-astra/build.py`，脚本会把 `src/` 中的模块、仓库已有的 three.js r128 和文楷字库子集、`ref/overview.jpg` 合成离线单页。Chrome 断网检查时共生成 891 个人物。
+
+[郊野春色](gpt-6-3-astra/preview/country.jpg) · [汴河虹桥](gpt-6-3-astra/preview/bridge.jpg) · [城门街市](gpt-6-3-astra/preview/city.jpg) · [孙羊正店近景](gpt-6-3-astra/preview/street.jpg) · [窄屏视图](gpt-6-3-astra/preview/mobile.jpg)
 
 ### Gemini 4 Hydrogen
 

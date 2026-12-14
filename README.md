@@ -35,6 +35,7 @@
 | [`gpt-6-astra/`](gpt-6-astra/) | GPT-6 Astra | Codex CLI，额度中断后在原会话续跑 | 1（续跑一次） | 有，两处渲染修复 |
 | [`gpt-6-2-astra/`](gpt-6-2-astra/) | GPT-6.2 Astra | Codex 参照原画分图布景，用 Chrome 离线截图自查 | 1 | 无 |
 | [`gpt-6-3-astra/`](gpt-6-3-astra/) | GPT-6.3 Astra | Codex 按合并提示词独立建模，Chrome 断网截图自查 | 1 | 无 |
+| [`gpt-6-3-astra-xhigh/`](gpt-6-3-astra-xhigh/) | GPT-6.3 Astra（xhigh） | Codex 按同一份提示词和原画重新建模，Chrome 断网检查 | 1 | 无 |
 | [`gemini-4-hydrogen/`](gemini-4-hydrogen/) | Gemini 4 Hydrogen | Google AI Studio 应用构建，有运行环境，自己截图自查 | 1 | 无 |
 | [`gemini-4-carbon/`](gemini-4-carbon/) | Gemini 4 Carbon | Google AI Studio 应用构建，有运行环境 | 1 | 无（单页由它的构建脚本重新打包） |
 | [`deepseek/`](deepseek/) | DeepSeek（网页版，版本号不详） | chat.deepseek.com 对话，没有运行环境 | 13 | 有，补一个缺失的几何体 |
@@ -42,7 +43,7 @@
 比较时请留意条件并不完全对等：
 
 - 多轮版 `fable-5.2/` 是八轮人工反馈改出来的，其余各版只拿到合并后的提示词。
-- Claude 的四个一轮版、两个 Astra 版和两个 Gemini 版有运行环境，可以自己构建、改错；DeepSeek 只能在对话里写代码，不能运行。
+- Claude 的四个一轮版、各 Astra 版和两个 Gemini 版有运行环境，可以自己构建、改错；DeepSeek 只能在对话里写代码，不能运行。
 - DeepSeek 打不开参照图的 GitHub 链接，全卷图是后来在对话里另外附上的。
 
 ## 全卷全景
@@ -77,6 +78,10 @@
 
 [![GPT-6 Astra 全卷全景](gpt-6-astra/preview/panorama.jpg)](gpt-6-astra/)
 
+**GPT-6.3 Astra（xhigh）**
+
+[![GPT-6.3 Astra（xhigh）全卷全景](gpt-6-3-astra-xhigh/preview/panorama.jpg)](gpt-6-3-astra-xhigh/)
+
 **Gemini 4 Hydrogen**
 
 [![Gemini 4 Hydrogen 全卷全景](gemini-4-hydrogen/preview/panorama.jpg)](gemini-4-hydrogen/)
@@ -108,6 +113,7 @@
 | Sonnet 5.5 | 756 | 66 | 22 | 409 | 模型自报 |
 | Haiku 5.5 | 375 | 17 | 12 | 72 | 模型自报 |
 | GPT-6 Astra | 695 | 27 | 22 | 67 | 模型自报 |
+| GPT-6.3 Astra（xhigh） | 1004 | 40 | 21 | 91 | 页面实测 |
 | Gemini 4 Hydrogen | 329 | 32 | 17 | 43 | 页面实测 |
 | Gemini 4 Carbon | 607 | 29 | 17 | 44 | 页面实测 |
 | DeepSeek | 148 | 9 | 6 | 29 | 页面实测 |
@@ -198,6 +204,16 @@ Codex 按 `PROMPT.md` 对照 `ref/` 的十六张分图布景。打开页面时�
 在仓库根目录运行 `python3 gpt-6-3-astra/build.py`，脚本会把 `src/` 中的模块、仓库已有的 three.js r128 和文楷字库子集、`ref/overview.jpg` 合成离线单页。Chrome 断网检查时共生成 891 个人物。
 
 [郊野春色](gpt-6-3-astra/preview/country.jpg) · [汴河虹桥](gpt-6-3-astra/preview/bridge.jpg) · [城门街市](gpt-6-3-astra/preview/city.jpg) · [孙羊正店近景](gpt-6-3-astra/preview/street.jpg) · [窄屏视图](gpt-6-3-astra/preview/mobile.jpg)
+
+### GPT-6.3 Astra（xhigh）
+
+[打开 xhigh 版](gpt-6-3-astra-xhigh/index.html) · [打开此前版本](gpt-6-3-astra/index.html)。这次 Codex 的本地配置为 `gpt-6.3-astra` 和 `xhigh`。两版均从虹桥开始。可以先对照虹桥的两张截图（[xhigh 版](gpt-6-3-astra-xhigh/preview/bridge.jpg) · [此前版本](gpt-6-3-astra/preview/bridge.jpg)），再点底栏的段名跳转。两版的相机参数各自设定，此前版本的推理强度未在仓库中标明。
+
+根据十六张分图独立布置场景，用全卷缩略图的横坐标定位桥、城门和店铺。按区块合并网格，逐帧更新关节、船身和橹的位置，并用深度差勾边。页面初始化时按人物、牲畜、船只、房屋和城楼的创建次数计数。人物位置和动作是近似重建，采用局部循环，拥挤处会有穿插。已在离线 Chrome 中检查桌面窗口和模拟触屏，未测真机帧率。
+
+在仓库根目录运行 `python3 gpt-6-3-astra-xhigh/build.py` 可重建离线单页。脚本读取本版 `src/`、文楷子集、仓库已有的 Three.js r128 及 `ref/overview.jpg`。改动中文文案后，安装 `fonttools` 和 `brotli`，再加 `--font` 重新提取字形。
+
+[郊野春色](gpt-6-3-astra-xhigh/preview/country.jpg) · [漕船](gpt-6-3-astra-xhigh/preview/boat.jpg) · [桥上人物](gpt-6-3-astra-xhigh/preview/figures.jpg) · [城门](gpt-6-3-astra-xhigh/preview/city.jpg) · [孙羊正店](gpt-6-3-astra-xhigh/preview/street.jpg) · [题签](gpt-6-3-astra-xhigh/preview/names.jpg) · [窄屏视图](gpt-6-3-astra-xhigh/preview/mobile.jpg)
 
 ### Gemini 4 Hydrogen
 

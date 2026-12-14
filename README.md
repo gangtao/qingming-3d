@@ -36,6 +36,7 @@
 | [`gpt-6-2-astra/`](gpt-6-2-astra/) | GPT-6.2 Astra | Codex 参照原画分图布景，用 Chrome 离线截图自查 | 1 | 无 |
 | [`gpt-6-3-astra/`](gpt-6-3-astra/) | GPT-6.3 Astra | Codex 按合并提示词独立建模，Chrome 断网截图自查 | 1 | 无 |
 | [`gpt-6-3-astra-xhigh/`](gpt-6-3-astra-xhigh/) | GPT-6.3 Astra（xhigh） | Codex 按同一份提示词和原画重新建模，Chrome 断网检查 | 1 | 无 |
+| [`gpt-6-3-astra-ultra/`](gpt-6-3-astra-ultra/) | GPT-6.3 Astra（ultra） | Codex 依据十六张分图独立重建，Chrome 断网检查桌面与模拟触屏 | 1（续跑两次） | 无 |
 | [`gemini-4-hydrogen/`](gemini-4-hydrogen/) | Gemini 4 Hydrogen | Google AI Studio 应用构建，有运行环境，自己截图自查 | 1 | 无 |
 | [`gemini-4-carbon/`](gemini-4-carbon/) | Gemini 4 Carbon | Google AI Studio 应用构建，有运行环境 | 1 | 无（单页由它的构建脚本重新打包） |
 | [`deepseek/`](deepseek/) | DeepSeek（网页版，版本号不详） | chat.deepseek.com 对话，没有运行环境 | 13 | 有，补一个缺失的几何体 |
@@ -82,6 +83,10 @@
 
 [![GPT-6.3 Astra（xhigh）全卷全景](gpt-6-3-astra-xhigh/preview/panorama.jpg)](gpt-6-3-astra-xhigh/)
 
+**GPT-6.3 Astra（ultra）**
+
+[![GPT-6.3 Astra（ultra）全卷全景](gpt-6-3-astra-ultra/preview/panorama.jpg)](gpt-6-3-astra-ultra/)
+
 **Gemini 4 Hydrogen**
 
 [![Gemini 4 Hydrogen 全卷全景](gemini-4-hydrogen/preview/panorama.jpg)](gemini-4-hydrogen/)
@@ -114,6 +119,7 @@
 | Haiku 5.5 | 375 | 17 | 12 | 72 | 模型自报 |
 | GPT-6 Astra | 695 | 27 | 22 | 67 | 模型自报 |
 | GPT-6.3 Astra（xhigh） | 1004 | 40 | 21 | 91 | 页面实测 |
+| GPT-6.3 Astra（ultra） | 1328 | 47 | 22 | 100 | 页面实测 |
 | Gemini 4 Hydrogen | 329 | 32 | 17 | 43 | 页面实测 |
 | Gemini 4 Carbon | 607 | 29 | 17 | 44 | 页面实测 |
 | DeepSeek | 148 | 9 | 6 | 29 | 页面实测 |
@@ -131,6 +137,7 @@
 | Sonnet 5.5 | `claude-sonnet-5-5` | 44 | 67 | 198,409 | 385,819 | 9,512,834 | 10,097,062 | 约 31 分钟 |
 | Haiku 5.5 | `claude-haiku-5-5` | 36 | 47 | 171,928 | 332,063 | 7,137,262 | 7,641,253 | 约 16 分钟 |
 | GPT-6 Astra | `gpt-6-astra` | 29 | 28 | 42,566 | 79,081 | 2,442,880 | 2,564,527 | 约 12 分钟 |
+| GPT-6.3 Astra（ultra） | `gpt-6.3-astra` | 242 | 228 | 125,618 | 624,071 | 22,645,504 | 23,395,193 | 28 分 46 秒 |
 | Gemini 4 Hydrogen | `gemini-4-hydrogen` | 不详 | 不详 | 不详 | 不详 | — | 不详 | 7 分 21 秒（页面显示） |
 | Gemini 4 Carbon | `gemini-4-carbon` | 不详 | 不详 | 不详 | 不详 | — | 不详 | 50 分 9 秒（页面显示） |
 | DeepSeek | 不详（网页版） | 14 | 0 | 不详 | 不详 | — | 不详 | 不详 |
@@ -143,6 +150,7 @@
 
 - **Claude 的四个一轮版**：从子任务的运行记录里按模型调用去重后逐条加总，用时是子任务从开始到结束的时间。
 - **GPT-6 Astra**：取 Codex CLI 会话日志的最后一笔累计值。模型调用数以累计用量发生变化的记录计，工具调用数取 CLI 中完成的工具事件（含失败的工具执行）。输出含 5,847 个推理 token。前期多轮试跑另记录 2,143,888 token（含 2,060,800 缓存读取和 41,720 输出），未计入表中。浏览器验收和随后的两处渲染修复在该会话之外完成。运行时长的细分见[下文](#gpt-6-astra)。
+- **GPT-6.3 Astra（ultra）** 的统计覆盖主会话和三个并行子任务，截止到交付三维长卷，未计入之后的 PR 工作。按响应 ID 去重后，主会话使用 13,352,775 个 token，三个子任务共使用 10,042,418 个。输出含 22,979 个推理 token。工具调用按调用 ID 去重，包含任务分派和协作消息。用时取主会话三段运行时间之和，并行时间只算一次。
 - **Gemini 4 Hydrogen**：AI Studio 的应用构建页面不显示 token 用量，也看不到模型调用和工具调用次数。用时取页面上显示的 “Ran for 7m 21s”；项目缓存里参照图和自查截图的时间戳前后跨了约 16 分钟。
 - **Gemini 4 Carbon**：同样是 AI Studio 的应用构建页面，不显示 token 用量和调用次数。用时取页面上显示的 “Ran for 50m 9s”。
 - **DeepSeek**：网页版不显示 token 数和用时，这两项无法统计。能数的只有文字量，14 次回答合计约 33.8 万字符。
@@ -214,6 +222,20 @@ Codex 按 `PROMPT.md` 对照 `ref/` 的十六张分图布景。打开页面时�
 在仓库根目录运行 `python3 gpt-6-3-astra-xhigh/build.py` 可重建离线单页。脚本读取本版 `src/`、文楷子集、仓库已有的 Three.js r128 及 `ref/overview.jpg`。改动中文文案后，安装 `fonttools` 和 `brotli`，再加 `--font` 重新提取字形。
 
 [郊野春色](gpt-6-3-astra-xhigh/preview/country.jpg) · [漕船](gpt-6-3-astra-xhigh/preview/boat.jpg) · [桥上人物](gpt-6-3-astra-xhigh/preview/figures.jpg) · [城门](gpt-6-3-astra-xhigh/preview/city.jpg) · [孙羊正店](gpt-6-3-astra-xhigh/preview/street.jpg) · [题签](gpt-6-3-astra-xhigh/preview/names.jpg) · [窄屏视图](gpt-6-3-astra-xhigh/preview/mobile.jpg)
+
+### GPT-6.3 Astra（ultra）
+
+[打开三维长卷](gpt-6-3-astra-ultra/index.html) · [全卷全景](gpt-6-3-astra-ultra/preview/panorama.jpg)。本次会话记录的模型为 `gpt-6.3-astra`，推理强度为 `ultra`。收到同一份提示词后独立制作，中途按用户的“继续”指令续跑两次，没有收到画面修改意见。
+
+首次运行 13 分 37 秒，两次续跑分别用时 12 分 15 秒和 2 分 54 秒，合计 **28 分 46 秒**。从开始到交付共跨 15 小时 47 分 35 秒，其中两次中断合计 15 小时 18 分 49 秒。
+
+先将十六张分图与全卷对齐，按横坐标布置虹桥、城门与店面，再依据遮挡关系估算街巷进深。人物、建筑和船桥分模块并行建模。页面按区域合并网格，共享关节变换，近看时隐藏遮挡视线的前景房屋和树木。人物在各自的活动范围内循环，拥挤处偶有穿插。
+
+Chrome 断网加载后，按创建次数统计了 1328 个人物、47 头牲畜、23 辆车轿、22 艘船和 100 座建筑（含城楼）。另有 96 棵树。已检查桌面操作与模拟触屏，未测手机真机帧率。全景采用同一组俯角和视场参数，关闭远景雾和局部日影，保留画幅边缘的淡化效果。
+
+在仓库根目录运行 `python3 gpt-6-3-astra-ultra/build.py` 可重建离线单页。脚本读取本版模块与文楷子集、仓库内的 Three.js r128 和 `ref/overview.jpg`。修改中文文案后，安装 `fonttools` 和 `brotli`，加 `--font` 重新提取字形。
+
+[郊野春色](gpt-6-3-astra-ultra/preview/country.jpg) · [汴河虹桥](gpt-6-3-astra-ultra/preview/bridge.jpg) · [漕船落桅](gpt-6-3-astra-ultra/preview/boat.jpg) · [桥上人物](gpt-6-3-astra-ultra/preview/figures.jpg) · [十千脚店](gpt-6-3-astra-ultra/preview/inn.jpg) · [席篷牛车](gpt-6-3-astra-ultra/preview/cart.jpg) · [城门](gpt-6-3-astra-ultra/preview/city.jpg) · [驼队](gpt-6-3-astra-ultra/preview/camels.jpg) · [孙羊正店](gpt-6-3-astra-ultra/preview/street.jpg) · [十字街题签](gpt-6-3-astra-ultra/preview/names.jpg) · [窄屏视图](gpt-6-3-astra-ultra/preview/mobile.jpg)
 
 ### Gemini 4 Hydrogen
 

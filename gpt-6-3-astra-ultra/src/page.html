@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>清明上河图 · 北宋张择端</title>
+<style>
+@font-face{font-family:Wen;src:url(data:font/woff2;base64,<!--FONT-->) format("woff2");font-display:swap}
+:root{--ink:#33271e;--paper:#f3e5c8;--seal:#9e3527;--base:clamp(87px,10.65vh,119px);--safe:env(safe-area-inset-bottom,0px);--pad:clamp(18px,2.6vw,50px)}
+*{box-sizing:border-box}
+body{margin:0;overscroll-behavior:none;overflow:hidden;user-select:none;-webkit-user-select:none;background:var(--paper);font:16px/1.48 Wen,"Kaiti SC",KaiTi,serif;color:var(--ink);-webkit-tap-highlight-color:transparent}
+button{color:inherit;font:inherit;background:none;border:0;cursor:pointer;padding:0}
+button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--seal);outline-offset:4px}
+button:hover{color:var(--seal)}
+#view,.air,#tags,#opening{position:fixed;inset:0;width:100%;height:100%}
+#view{touch-action:none;cursor:grab;display:block}
+#view.dragging{cursor:grabbing}
+.air{background:radial-gradient(ellipse 515px 221px at top left,#f8edcfee 0%,#f5e6c8ae 51%,transparent 100%),radial-gradient(ellipse 172px 443px at 100% 10%,#f5e7c9e5,#f5e7c965 60%,transparent);pointer-events:none}
+header{position:fixed;top:var(--pad);left:var(--pad);pointer-events:none;max-width:min(415px,68vw);text-shadow:0 0 3px #ffefd5,0 0 7px #fff1db,0 0 15px #ffeec7}
+h2{display:flex;align-items:center;font-size:clamp(26px,2vw,35px);letter-spacing:.115em;margin:0;font-weight:normal;line-height:1.25}
+#num,.chop{background:var(--seal);color:#fff0cc;border:1px solid var(--paper);outline:1px solid var(--seal);border-radius:3px;display:inline-grid;place-items:center;font-size:16px;line-height:1.1;text-shadow:none;letter-spacing:0;padding:2px}
+#num{width:24px;height:26px;margin:0 14px 0 1px}
+#story{margin:9px 0 0;font-size:16px;letter-spacing:.045em;line-height:1.72;max-width:21em;text-wrap:pretty;white-space:pre-line}
+.title{position:fixed;right:var(--pad);top:var(--pad);display:flex;align-items:center;gap:12px;flex-direction:column;pointer-events:none}
+h1{margin:0;writing-mode:vertical-rl;font-weight:normal;font-size:clamp(34px,3.3vw,54px);letter-spacing:.11em;line-height:1.12;text-shadow:0 0 6px #ffedca,1px 1px 12px #ffedca}
+.chop{writing-mode:vertical-rl;font-size:13px;padding:4px 2px;letter-spacing:.12em}
+#tags{pointer-events:none}
+#tags span{position:absolute;padding:3px 10px;color:#462d20;background:#faeed6ef;box-shadow:0 1px 6px #57311e40;border:1px solid #7c513eab;border-radius:2px;transform:translate(-50%,-100%);white-space:nowrap;font-size:16px}
+#tags span:after{content:'';position:absolute;bottom:-17px;left:50%;width:1px;height:16px;background:#79422d}
+#tips{position:fixed;bottom:calc(var(--base) + var(--safe) + 24px);left:50%;transform:translateX(-50%);pointer-events:none;background:#352619c9;color:#fff2d2;font-size:15px;letter-spacing:.04em;padding:8px 21px;white-space:nowrap;border-radius:2px;transition:opacity .65s}
+#tips b{font-weight:normal;opacity:.6;margin:0 11px}
+#tips .touch{display:none}
+aside{position:fixed;bottom:calc(var(--base) + var(--safe) + 20px);right:var(--pad);width:197px;background:linear-gradient(125deg,#f9eed6f5,#f1e0bfea);box-shadow:0 3px 19px #36200f26,0 0 0 1px #79573750;border-radius:3px;padding:0 16px;backdrop-filter:blur(8px)}
+#fold{display:flex;width:100%;align-items:center;justify-content:space-between;height:43px;letter-spacing:.19em;font-size:18px}
+#fold svg{width:15px;height:15px;transform:rotate(180deg)}
+#fold span{display:flex;align-items:center;gap:9px}
+#fold span svg{width:22px;height:20px;transform:none}
+#settings{border-top:1px solid #73572f47;padding:7px 0 14px}
+aside.closed{width:110px;padding:0 11px}
+aside.closed #fold{letter-spacing:.06em;white-space:nowrap}
+aside.closed #fold span{gap:6px;font-size:17px}
+aside.closed #fold>svg{transform:none}
+aside.closed #settings{display:none}
+#settings label{display:flex;justify-content:space-between;align-items:center;font-size:15px;letter-spacing:.08em;height:34px}
+input[type=range]{appearance:none;-webkit-appearance:none;background:linear-gradient(to right,var(--seal) 0 var(--fill,50%),#b4a384 var(--fill,50%) 100%) no-repeat center/100% 2px;width:116px;height:26px;margin:0;cursor:ew-resize;touch-action:none}
+input::-webkit-slider-thumb{appearance:none;width:13px;height:13px;border:2px solid var(--seal);border-radius:50%;background:#fff2d6}
+input::-moz-range-thumb{width:10px;height:10px;border:2px solid var(--seal);border-radius:50%;background:#fff2d6}
+#actions{display:flex;gap:10px;margin-top:9px}
+#actions button{flex:1;border:1px solid #917451a3;border-radius:2px;line-height:1.9;letter-spacing:.12em;text-indent:.12em;font-size:15px}
+#actions button:hover{border-color:var(--seal)}
+#names[aria-pressed=true]{background:var(--seal);color:var(--paper)}
+footer{position:fixed;bottom:0;left:0;right:0;height:calc(var(--base) + var(--safe));padding:0 var(--pad) calc(12px + var(--safe));background:linear-gradient(#f8edcff5,#edddbb);border-top:1px solid #7c573ab3;box-shadow:0 -3px 18px #39271127;display:flex;flex-direction:column}
+nav{display:grid;grid-template-columns:38% 35% 27%;height:34px;align-items:center}
+nav button{font-size:16px;letter-spacing:.17em;position:relative;height:100%}
+nav button+button:before{content:'';position:absolute;width:1px;height:41%;left:0;top:32%;background:#94764e99}
+nav button[aria-current=true]{color:var(--seal)}
+nav button[aria-current=true]:after{content:'';display:inline-block;position:absolute;width:6px;height:6px;transform:translate(7px,-50%) rotate(45deg);top:50%;background:var(--seal)}
+#strip{flex:1;position:relative;cursor:crosshair;touch-action:none;border:1px solid #795333;background:#c5a579 url(data:image/jpeg;base64,<!--SCROLL-->) center/100% 100%;overflow:hidden}
+#range{position:absolute;height:100%;box-shadow:0 0 0 200vw #40281757,inset 0 0 0 1px #aa3927,0 0 0 1px #aa3927;border:2px solid #fff0c5;cursor:grab;background:#ffe7a718}
+#range:after,#range:before{content:'';width:7px;height:59%;position:absolute;top:20%;left:-5px;background:linear-gradient(90deg,#993b26 41%,#fff0c5 42% 57%,#993b26 58%);border:1px solid #fbe8ba;border-radius:2px}
+#range:after{left:auto;right:-5px}
+#opening{display:grid;place-content:center;justify-items:center;background:#efe1c3;gap:18px;font-size:23px;letter-spacing:.25em;transition:opacity .45s;pointer-events:none;z-index:5}
+#opening:after{content:'';width:85px;height:2px;background:var(--seal);animation:ink 1s ease-in-out alternate infinite;transform-origin:right}
+@keyframes ink{from{transform:scaleX(.06)}to{transform:scaleX(1)}}
+@media(pointer:coarse){#tips .touch{display:inline}#tips .mouse{display:none}}
+@media(max-width:850px),(max-height:620px){
+ :root{--base:79px;--pad:15px}
+ #story{font-size:14px;max-width:19em;margin-top:7px;line-height:1.5;white-space:normal}
+ h1{font-size:29px}.chop{font-size:11px}h2{font-size:23px}#num{font-size:14px;width:21px;height:23px;margin-right:10px}
+ #tips{font-size:13px;bottom:calc(12px + var(--base) + var(--safe));left:var(--pad);transform:none;padding:7px 10px;white-space:normal;max-width:calc(100vw - 145px)}
+ #tips b{margin:0 5px}aside{bottom:calc(12px + var(--base) + var(--safe))}nav{height:31px;grid-template-columns:38% 35% 27%}nav button{font-size:14px;letter-spacing:.05em}
+ footer{padding-bottom:calc(9px + var(--safe))}#fold{height:39px}#tags span{font-size:14px}
+}
+@media(max-height:480px){#story,.chop{display:none}h1{font-size:21px}#settings label{height:28px}#settings{padding:4px 0 10px}}
+</style>
+</head>
+<body>
+<canvas id="view" aria-label="可拖动浏览的三维清明上河图"></canvas>
+<div class="air"></div>
+<div id="tags" hidden></div>
+<header><h2><span id="num">二</span><span id="section">汴河虹桥</span></h2><p id="story"></p></header>
+<div class="title"><h1>清明上河图</h1><div class="chop">张择端</div></div>
+<div id="tips"><span class="mouse">拖动移步<b>·</b>滚轮缩放<b>·</b>右键拖动转向</span><span class="touch">单指拖动 双指缩放、转向或俯仰</span></div>
+<aside id="panel">
+<button id="fold" aria-expanded="true" aria-controls="settings"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 12Q12 -1 22 12Q12 25 2 12Z"/><circle cx="12" cy="12" r="3.5"/></svg>视角</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m3 13 7-7 7 7"/></svg></button>
+<div id="settings">
+<label>缩放<input id="zoom" type="range" min="0" max="100" step=".1"></label>
+<label>俯仰<input id="pitch" type="range" min="7" max="80" step=".1"></label>
+<label>旋转<input id="turn" type="range" min="-180" max="180" step=".1"></label>
+<div id="actions"><button id="names" aria-pressed="false">题签</button><button id="reset">复位</button></div>
+</div>
+</aside>
+<footer><nav aria-label="长卷三段"><button data-n="0">城门街市</button><button data-n="1">汴河虹桥</button><button data-n="2">郊野春色</button></nav>
+<div id="strip" tabindex="0" role="slider" aria-label="全卷位置" aria-valuemin="0" aria-valuemax="100"><div id="range"></div></div>
+</footer>
+<div id="opening">展卷</div>
+<script><!--LIBRARY--></script>
+<script>
+(()=>{'use strict';
+<!--CODE-->
+})();
+</script>
+</body>
+</html>

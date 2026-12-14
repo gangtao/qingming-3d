@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>清明上河图 · 北宋张择端</title>
+<style>
+@font-face{font-family:Kai;src:url(data:font/woff2;base64,@FONT@)}
+*{box-sizing:border-box}
+:root{--ink:#3e281c;--red:#923625;--parch:#f6e7c8;--nav:88px}
+body{margin:0;overflow:hidden;background:var(--parch);color:var(--ink);font:17px Kai,KaiTi,serif;user-select:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+#view,#glaze{width:100%;height:calc(100% - var(--nav));position:absolute;inset:0;display:block;touch-action:none;cursor:grab}
+#glaze{pointer-events:none;background:radial-gradient(ellipse 430px 160px at left top,#faebc9 15%,#f9e6bcbe 56%,transparent),radial-gradient(ellipse 112px 420px at right top,#f7e6c2,transparent),linear-gradient(0deg,#44260742,transparent 12%)}
+#view:active{cursor:grabbing}
+#loading{position:absolute;top:44%;width:100%;text-align:center;letter-spacing:.27em;font-size:24px;pointer-events:none}
+header,aside,#hint,#labels{position:absolute;pointer-events:none}
+header{left:30px;top:24px;filter:drop-shadow(0 1px 4px #fff1d3)}
+h1{font-size:32px;letter-spacing:.12em;margin:0;font-weight:400;display:flex;align-items:center;gap:12px}
+#num,.seal{font-size:16px;background:var(--red);color:#ffe8bf;padding:4px 3px;letter-spacing:0;text-align:center;border:1px solid var(--parch);outline:1px solid var(--red);border-radius:3px}
+#num{writing-mode:vertical-rl;font-size:13px;line-height:1}
+#story{margin:10px 0;font-size:16px;letter-spacing:.04em;line-height:1.55;max-width:20em;text-shadow:0 0 5px #fff2d9,0 0 6px #fff2d9}
+aside{right:26px;top:26px;display:flex;align-items:center;gap:9px;writing-mode:vertical-rl;font-size:37px;letter-spacing:.14em;text-shadow:0 1px 6px #fff2d9}
+aside small{font-size:14px;letter-spacing:.18em}
+.seal{writing-mode:horizontal-tb;line-height:.94;font-size:13px;transform:rotate(-4deg)}
+#hint{left:50%;bottom:calc(var(--nav) + 26px);transform:translateX(-50%);background:#392718db;color:#ffe8bb;padding:9px 18px;border-radius:28px;white-space:nowrap;font-size:15px;transition:opacity .65s}
+#panel{position:absolute;right:22px;bottom:calc(var(--nav) + 20px);width:210px;background:#f9edcfed;box-shadow:0 3px 16px #33180035;border:1px solid #79563699;outline:1px solid #ba935974;outline-offset:-5px;padding:7px 16px 13px;border-radius:4px}
+#fold{white-space:nowrap;display:flex;align-items:center;gap:9px;width:100%;padding:6px 0;letter-spacing:.14em;font-size:19px}
+#fold b{font:15px serif;margin-left:auto}#fold svg{stroke:var(--red)}
+#panel.small{width:126px;padding-bottom:7px}
+.small #tools{display:none}.small b{transform:rotate(180deg)}
+#tools{border-top:1px solid #ac8c57;padding-top:6px}
+label{display:flex;gap:12px;align-items:center;line-height:31px;font-size:16px}
+input{appearance:none;width:128px;margin:0;background:transparent;cursor:pointer;height:26px}
+input::-webkit-slider-runnable-track{background:#ac895b;height:2px}
+input::-webkit-slider-thumb{appearance:none;width:12px;height:12px;border-radius:50%;background:var(--red);border:1px solid #ffebc4;outline:1px solid var(--red);margin-top:-5px}
+input::-moz-range-track{height:2px;background:#ac895b}
+input::-moz-range-thumb{border-radius:50%;background:var(--red);width:12px;height:12px}
+#tools div{display:flex;gap:9px;margin-top:7px}
+#tools button{border:1px solid #ad8d62;flex:1;padding:4px 0;border-radius:2px;font-size:16px}
+#tools button:hover,#tools button[aria-pressed=true]{background:var(--red);color:var(--parch)}
+nav{position:absolute;bottom:0;width:100%;height:var(--nav);background:linear-gradient(#e8ce9c,#f7ebce 27%,#ead2a6);border-top:2px solid #684222;padding:0 18px 8px;box-shadow:0 -2px 12px #35221345}
+#chapters{display:flex;height:30px;align-items:center}
+#chapters button{font-size:16px;letter-spacing:.16em;line-height:1.05;border-right:1px solid #ac8859;white-space:nowrap}
+#chapters button:last-child{border:none}
+#chapters .now{color:var(--red)}
+.now:before{content:"";display:inline-block;width:7px;height:7px;background:var(--red);transform:rotate(45deg);margin-right:10px;vertical-align:3px}
+#scroll{position:relative;height:calc(100% - 30px);background:#b39265 url(data:image/jpeg;base64,@ART@) center/100% 100%;touch-action:none;cursor:crosshair;box-shadow:0 0 0 1px #76512b,inset 0 0 8px #361f09a8;overflow:hidden}
+#range{position:absolute;top:0;height:100%;border:2px solid #fff0bc;outline:2px solid var(--red);outline-offset:-4px;box-shadow:0 0 0 100vw #27190964;cursor:grab}
+#range:before,#range:after{content:'';position:absolute;height:47%;width:5px;top:25%;background:#fff1c5;border:1px solid #762a18}
+#range:before{left:-4px}#range:after{right:-4px}
+#labels span{position:absolute;background:#fff0cfef;transform:translate(-50%,-100%);white-space:nowrap;box-shadow:0 1px 5px #43240e66;padding:4px 9px;border-top:2px solid var(--red);font-size:16px}
+#labels span:after{position:absolute;content:'';left:50%;top:100%;height:18px;border-left:1px solid #872e19}
+#touch{display:none}
+@media(max-width:760px),(max-height:560px){
+ :root{--nav:71px}header{left:15px;top:14px}h1{font-size:23px;gap:9px}#num{font-size:11px}#story{font-size:14px;width:14em;margin-top:6px}
+ aside{right:12px;top:16px;font-size:26px}aside small{font-size:12px}.seal{font-size:11px}
+ #panel{bottom:calc(var(--nav) + 12px);right:12px}#fold{font-size:16px}.small #fold{justify-content:space-around}#hint{font-size:13px;bottom:calc(var(--nav) + 80px);padding:7px 12px}
+ nav{padding:0 8px 7px}#chapters button{letter-spacing:0;font-size:14px;padding:0 1px}.now:before{display:none}
+}
+@media(pointer:coarse){#touch{display:inline}#mouse{display:none}}
+</style></head>
+<body>
+<canvas id="view" aria-label="清明上河图三维长卷"></canvas>
+<div id="loading">正在展卷…</div><div id="glaze"></div><div id="labels"></div>
+<header><h1><span id="num"></span><span id="section"></span></h1><p id="story"></p></header>
+<aside>清明上河图<small>北宋 · 张择端</small><span class="seal">汴京<br>春色</span></aside>
+<div id="hint"><span id="mouse">拖动平移　·　右键转向　·　滚轮缩放</span><span id="touch">单指平移　·　双指缩放、旋转与俯仰</span></div>
+<section id="panel"><button id="fold" aria-expanded="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M2 12Q12 -2 22 12Q12 26 2 12Z"/><circle cx="12" cy="12" r="4"/></svg>视角<b>⌄</b></button>
+<div id="tools">
+<label>缩放<input type="range" min="0" max="100" step=".01" id="zoom"></label>
+<label>俯仰<input type="range" min="5" max="79" step=".1" id="tilt"></label>
+<label>旋转<input type="range" min="-180" max="180" step=".1" id="yaw"></label>
+<div><button id="names" aria-pressed="false">题签</button><button id="reset">复位</button></div>
+</div></section>
+<nav><div id="chapters"><button style="width:39%">城门街市</button><button style="width:35%">汴河虹桥</button><button style="width:26%">郊野春色</button></div>
+<div id="scroll" role="slider" tabindex="0" aria-label="全卷位置" aria-valuemin="0" aria-valuemax="600"><div id="range"></div></div></nav>
+<script>@THREE@</script>
+<script>@CODE@</script></body></html>

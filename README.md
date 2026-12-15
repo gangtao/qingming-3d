@@ -37,19 +37,20 @@
 | [`gpt-6-3-astra/`](gpt-6-3-astra/) | GPT-6.3 Astra | Codex 按合并提示词独立建模，Chrome 断网截图自查 | 1 | 无 |
 | [`gpt-6-3-astra-xhigh/`](gpt-6-3-astra-xhigh/) | GPT-6.3 Astra（xhigh） | Codex 按同一份提示词和原画重新建模，Chrome 断网检查 | 1 | 无 |
 | [`gpt-6-3-astra-ultra/`](gpt-6-3-astra-ultra/) | GPT-6.3 Astra（ultra） | Codex 依据十六张分图独立重建，Chrome 断网检查桌面与模拟触屏 | 1（续跑两次） | 无 |
+| [`gpt-6-3-astra-ultra-motion/`](gpt-6-3-astra-ultra-motion/) | GPT-6.3 Astra（ultra 动态版） | 在 ultra 版基础上改进行人和舟车的运动，增加全景缩放 | 1 + 3 次反馈 | 无 |
 | [`gemini-4-hydrogen/`](gemini-4-hydrogen/) | Gemini 4 Hydrogen | Google AI Studio 应用构建，有运行环境，自己截图自查 | 1 | 无 |
 | [`gemini-4-carbon/`](gemini-4-carbon/) | Gemini 4 Carbon | Google AI Studio 应用构建，有运行环境 | 1 | 无（单页由它的构建脚本重新打包） |
 | [`deepseek/`](deepseek/) | DeepSeek（网页版，版本号不详） | chat.deepseek.com 对话，没有运行环境 | 13 | 有，补一个缺失的几何体 |
 
 比较时请留意条件并不完全对等：
 
-- 多轮版 `fable-5.2/` 是八轮人工反馈改出来的，其余各版只拿到合并后的提示词。
+- `fable-5.2/` 经八轮对话逐步完成。`fable-5.2-ink/` 和 `gpt-6-3-astra-ultra-motion/` 分别在多轮版和 ultra 版基础上按反馈继续改进。比较一轮生成的结果时，请看 Fable 的一次性版和 Astra 的 ultra 原版。
 - Claude 的四个一轮版、各 Astra 版和两个 Gemini 版有运行环境，可以自己构建、改错；DeepSeek 只能在对话里写代码，不能运行。
 - DeepSeek 打不开参照图的 GitHub 链接，全卷图是后来在对话里另外附上的。
 
 ## 全卷全景
 
-每个版本用同一个镜头把整卷一次截下来：斜俯 20 度，视场 30 度，正对卷心，拉远到刚好装下各自整卷的宽度。
+除另有标注的界面截图外，全景采用统一机位，斜俯 20 度，视场 30 度，正对卷心，拉远到刚好装下各自整卷的宽度。
 
 **Fable 5.2 多轮版**
 
@@ -87,6 +88,10 @@
 
 [![GPT-6.3 Astra（ultra）全卷全景](gpt-6-3-astra-ultra/preview/panorama.jpg)](gpt-6-3-astra-ultra/)
 
+**GPT-6.3 Astra（ultra 动态版）**
+
+[![GPT-6.3 Astra（ultra 动态版）全卷全景](gpt-6-3-astra-ultra-motion/preview/comparison.jpg)](gpt-6-3-astra-ultra-motion/)
+
 **Gemini 4 Hydrogen**
 
 [![Gemini 4 Hydrogen 全卷全景](gemini-4-hydrogen/preview/panorama.jpg)](gemini-4-hydrogen/)
@@ -101,7 +106,8 @@
 
 截图说明：
 
-- 这个视角各版页面里原本没有（拉到这么远会被各自的缩放上限和远景雾挡住），所以是在无头浏览器里用各版自己的场景另设一个镜头渲染的，并关掉了远景雾；场景本身没有改动。Opus 页面上叠的那层绢纹照原样叠回。
+- 为避开各版缩放上限和远景雾的影响，统一机位的截图用无头浏览器加载各版场景，另设镜头并关闭远景雾。场景本身没有改动。Opus 页面上叠的那层绢纹照原样叠回。
+- ultra 动态版也可以在页面内直接缩放至全卷。[界面截图](gpt-6-3-astra-ultra-motion/preview/panorama.jpg)保留了操作面板，俯角与上方对照图不同。
 - 观看方向取各版页面默认的方向。Haiku 和 DeepSeek 的场景里卷首（郊野）在左、城门在右，和原画左右相反，这是它们本来的布局。
 - 各版场景的进深不同，图片按各自内容裁掉了上下的空地，所以高度不一样。
 - 多轮版平时只显示镜头附近的分块，截图时把全部分块都显示了出来。
@@ -120,6 +126,7 @@
 | GPT-6 Astra | 695 | 27 | 22 | 67 | 模型自报 |
 | GPT-6.3 Astra（xhigh） | 1004 | 40 | 21 | 91 | 页面实测 |
 | GPT-6.3 Astra（ultra） | 1328 | 47 | 22 | 100 | 页面实测 |
+| GPT-6.3 Astra（ultra 动态版） | 1522 | 49 | 22 | 100 | 页面实测 |
 | Gemini 4 Hydrogen | 329 | 32 | 17 | 43 | 页面实测 |
 | Gemini 4 Carbon | 607 | 29 | 17 | 44 | 页面实测 |
 | DeepSeek | 148 | 9 | 6 | 29 | 页面实测 |
@@ -138,6 +145,7 @@
 | Haiku 5.5 | `claude-haiku-5-5` | 36 | 47 | 171,928 | 332,063 | 7,137,262 | 7,641,253 | 约 16 分钟 |
 | GPT-6 Astra | `gpt-6-astra` | 29 | 28 | 42,566 | 79,081 | 2,442,880 | 2,564,527 | 约 12 分钟 |
 | GPT-6.3 Astra（ultra） | `gpt-6.3-astra` | 242 | 228 | 125,618 | 624,071 | 22,645,504 | 23,395,193 | 28 分 46 秒 |
+| GPT-6.3 Astra（ultra 动态版，仅后续改进） | `gpt-6.3-astra` | 237 | 218 | 103,703 | 885,654 | 32,409,199 | 33,398,556 | 3 小时 9 分 42 秒（含工具等待） |
 | Gemini 4 Hydrogen | `gemini-4-hydrogen` | 不详 | 不详 | 不详 | 不详 | — | 不详 | 7 分 21 秒（页面显示） |
 | Gemini 4 Carbon | `gemini-4-carbon` | 不详 | 不详 | 不详 | 不详 | — | 不详 | 50 分 9 秒（页面显示） |
 | DeepSeek | 不详（网页版） | 14 | 0 | 不详 | 不详 | — | 不详 | 不详 |
@@ -151,6 +159,7 @@
 - **Claude 的四个一轮版**：从子任务的运行记录里按模型调用去重后逐条加总，用时是子任务从开始到结束的时间。
 - **GPT-6 Astra**：取 Codex CLI 会话日志的最后一笔累计值。模型调用数以累计用量发生变化的记录计，工具调用数取 CLI 中完成的工具事件（含失败的工具执行）。输出含 5,847 个推理 token。前期多轮试跑另记录 2,143,888 token（含 2,060,800 缓存读取和 41,720 输出），未计入表中。浏览器验收和随后的两处渲染修复在该会话之外完成。运行时长的细分见[下文](#gpt-6-astra)。
 - **GPT-6.3 Astra（ultra）** 的统计覆盖主会话和三个并行子任务，截止到交付三维长卷，未计入之后的 PR 工作。按响应 ID 去重后，主会话使用 13,352,775 个 token，三个子任务共使用 10,042,418 个。输出含 22,979 个推理 token。工具调用按调用 ID 去重，包含任务分派和协作消息。用时取主会话三段运行时间之和，并行时间只算一次。
+- **GPT-6.3 Astra（ultra 动态版）** 沿用上一行的去重方式，只统计从提出运动改进到交付全景缩放的五段运行，排除原版制作、段间中断和 PR 工作。主会话使用 17,353,516 个 token，三个子任务共使用 16,045,040 个。两次录制预览的工具调用从发出到返回共约 2 小时 40 分 32 秒，计入表中用时。扣除这两段后，其余运行时间约 29 分 10 秒。
 - **Gemini 4 Hydrogen**：AI Studio 的应用构建页面不显示 token 用量，也看不到模型调用和工具调用次数。用时取页面上显示的 “Ran for 7m 21s”；项目缓存里参照图和自查截图的时间戳前后跨了约 16 分钟。
 - **Gemini 4 Carbon**：同样是 AI Studio 的应用构建页面，不显示 token 用量和调用次数。用时取页面上显示的 “Ran for 50m 9s”。
 - **DeepSeek**：网页版不显示 token 数和用时，这两项无法统计。能数的只有文字量，14 次回答合计约 33.8 万字符。
@@ -236,6 +245,18 @@ Chrome 断网加载后，按创建次数统计了 1328 个人物、47 头牲畜�
 在仓库根目录运行 `python3 gpt-6-3-astra-ultra/build.py` 可重建离线单页。脚本读取本版模块与文楷子集、仓库内的 Three.js r128 和 `ref/overview.jpg`。修改中文文案后，安装 `fonttools` 和 `brotli`，加 `--font` 重新提取字形。
 
 [郊野春色](gpt-6-3-astra-ultra/preview/country.jpg) · [汴河虹桥](gpt-6-3-astra-ultra/preview/bridge.jpg) · [漕船落桅](gpt-6-3-astra-ultra/preview/boat.jpg) · [桥上人物](gpt-6-3-astra-ultra/preview/figures.jpg) · [十千脚店](gpt-6-3-astra-ultra/preview/inn.jpg) · [席篷牛车](gpt-6-3-astra-ultra/preview/cart.jpg) · [城门](gpt-6-3-astra-ultra/preview/city.jpg) · [驼队](gpt-6-3-astra-ultra/preview/camels.jpg) · [孙羊正店](gpt-6-3-astra-ultra/preview/street.jpg) · [十字街题签](gpt-6-3-astra-ultra/preview/names.jpg) · [窄屏视图](gpt-6-3-astra-ultra/preview/mobile.jpg)
+
+### GPT-6.3 Astra（ultra 动态版）
+
+[打开动态版](gpt-6-3-astra-ultra-motion/index.html) · [对照 ultra 原版](gpt-6-3-astra-ultra/index.html) · [观看 30 秒动画](gpt-6-3-astra-ultra-motion/preview/motion.mp4) · [使用与构建说明](gpt-6-3-astra-ultra-motion/README.md)
+
+最初的 ultra 版里，行人和舟车只在原地附近循环活动。动态版沿用原来的场景，让人物和舟车沿路行进。针对行人排成一列的反馈，又加入了结伴、侧让和停留。最后把缩放范围扩展到整幅长卷。
+
+把镜头停在虹桥，可以看到骑手和轿夫错身、漕船落桅过桥。全卷有 15 条陆路和两条航线，27 辆车轿沿街行进，22 艘船中有 16 艘航行、6 艘系泊。脚步、蹄步和车轮转动跟随实际路程。避让采用简化的身体和车身范围，拥挤处偶有交叠。
+
+在“视角”面板点击“全景”可看到整幅长卷，再点一次回到原视角。全景下点选底部原画，可以直接拉近到对应位置。已在 Chrome 断网模式下检查桌面和模拟触屏操作。
+
+[虹桥近景](gpt-6-3-astra-ultra-motion/preview/crowd.jpg) · [十字街口](gpt-6-3-astra-ultra-motion/preview/street.jpg) · [全景界面](gpt-6-3-astra-ultra-motion/preview/panorama.jpg) · [手机画面](gpt-6-3-astra-ultra-motion/preview/mobile.jpg)
 
 ### Gemini 4 Hydrogen
 

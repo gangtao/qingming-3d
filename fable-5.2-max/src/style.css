@@ -1,0 +1,68 @@
+@font-face { font-family: "QMKai"; src: url("assets/wenkai-subset.woff2") format("woff2"); font-display: block; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #b69a6e; color: #2c2118; font-family: "QMKai", "LXGW WenKai", "KaiTi", "STKaiti", "Kaiti SC", serif; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; overscroll-behavior: none; }
+#qm { position: fixed; left: 0; top: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; outline: none; }
+#qm.grabbing { cursor: grabbing; }
+#loader { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; background: #b69a6e radial-gradient(ellipse at center, rgba(214, 190, 150, .65), rgba(150, 122, 82, .55)); transition: opacity .8s ease; }
+#loader.gone { opacity: 0; pointer-events: none; }
+.ldbox { text-align: center; }
+.ldtitle { font-size: 44px; letter-spacing: .32em; text-indent: .32em; color: #33261b; }
+.ldsub { margin-top: 18px; font-size: 16px; letter-spacing: .3em; text-indent: .3em; color: #5a4632; min-height: 1.4em; }
+.ldtrack { margin: 16px auto 0; width: 220px; height: 2px; background: rgba(60, 44, 30, .22); }
+#ldbar { width: 0; height: 100%; background: #8d2f22; transition: width .25s ease; }
+/* ---------- 界面 ---------- */
+#ui { position: fixed; inset: 0; pointer-events: none; z-index: 10; --ink: #2c2118; --paper: rgba(229, 211, 174, .86); --line: rgba(64, 46, 28, .38); --seal: #8d2f22; --navh: clamp(36px, 4.9vw, 96px); }
+#ui button, #ui input, #ui .qnav, #ui .qpanel { pointer-events: auto; }
+#ui button { font-family: inherit; color: inherit; }
+.qtitle { position: absolute; top: max(12px, env(safe-area-inset-top)); right: max(12px, env(safe-area-inset-right)); display: flex; flex-direction: row-reverse; align-items: flex-start; gap: 7px; padding: 9px 7px 12px 8px; background: rgba(229, 211, 174, .55); box-shadow: 0 0 14px 8px rgba(229, 211, 174, .55); border-radius: 2px; text-shadow: 0 0 6px rgba(236, 220, 186, .9); }
+.qtitle span { writing-mode: vertical-rl; -webkit-writing-mode: vertical-rl; }
+.qt-main { font-size: clamp(26px, 3.1vw, 42px); letter-spacing: .22em; color: var(--ink); line-height: 1.05; }
+.qt-sub { font-size: clamp(11px, 1.05vw, 14px); letter-spacing: .3em; color: #5d4733; padding-top: 7px; border-top: 2px solid var(--seal); margin-top: 5px; }
+.qcap { position: absolute; top: max(14px, env(safe-area-inset-top)); left: max(16px, env(safe-area-inset-left)); max-width: min(430px, 64vw); padding: 5px 8px 7px 14px; border-left: 3px solid var(--seal); background: rgba(229, 211, 174, .6); box-shadow: 6px 0 14px 8px rgba(229, 211, 174, .6); transition: opacity .18s ease; text-shadow: 0 0 6px rgba(236, 220, 186, .95), 0 0 2px rgba(236, 220, 186, .9); }
+.qcap.swap { opacity: 0; }
+.qcap-h { font-size: clamp(21px, 2.3vw, 30px); letter-spacing: .2em; color: var(--ink); line-height: 1.25; }
+.qcap-p { margin-top: 6px; font-size: clamp(13.5px, 1.2vw, 16.5px); line-height: 1.75; color: #3c2d20; letter-spacing: .04em; }
+.qhint { position: absolute; left: 50%; bottom: calc(var(--navh) + 38px + env(safe-area-inset-bottom)); transform: translateX(-50%); max-width: 92vw; padding: 7px 18px; font-size: clamp(12.5px, 1.1vw, 15px); letter-spacing: .08em; color: #3a2b1e; background: var(--paper); border: 1px solid var(--line); border-radius: 2px; box-shadow: 0 2px 10px rgba(50, 34, 18, .16); transition: opacity 1.4s ease; text-align: center; line-height: 1.6; }
+.qhint.gone { opacity: 0; }
+/* 题签 */
+.qlabs { position: absolute; inset: 0; overflow: hidden; }
+.qlabs.off { display: none; }
+.qlab { position: absolute; left: 0; top: 0; opacity: 0; transition: opacity .25s ease; white-space: nowrap; will-change: transform; }
+.qlab.on { opacity: 1; }
+.qlab b { display: block; font-weight: normal; font-size: 13.5px; letter-spacing: .1em; padding: 2px 7px 2px 8px; color: #33251a; background: rgba(233, 217, 182, .84); border: 1px solid rgba(96, 62, 40, .5); border-radius: 1px; box-shadow: 0 1px 4px rgba(50, 34, 18, .18); }
+.qlab i { position: absolute; left: 50%; top: 100%; width: 1px; height: 8px; background: rgba(96, 62, 40, .6); }
+.qlab.big b { font-size: 16px; color: #f3e6c8; background: rgba(141, 47, 34, .9); border-color: rgba(90, 28, 20, .7); letter-spacing: .16em; padding: 3px 9px 3px 11px; }
+/* 导航条 */
+.qnav { position: absolute; left: 0; right: 0; bottom: 0; padding-bottom: env(safe-area-inset-bottom); background: rgba(58, 42, 28, .9); border-top: 1px solid rgba(40, 28, 16, .8); box-shadow: 0 -3px 14px rgba(40, 26, 12, .28); touch-action: none; }
+.qnav-tabs { position: relative; height: 22px; background: rgba(226, 208, 170, .92); border-bottom: 1px solid rgba(40, 28, 16, .55); }
+.qnav-tabs span { position: absolute; top: 0; height: 100%; box-sizing: border-box; text-align: center; font-size: 13px; line-height: 22px; letter-spacing: .3em; text-indent: .3em; color: #5a4532; border-left: 1px solid rgba(40, 28, 16, .45); cursor: pointer; pointer-events: auto; white-space: nowrap; overflow: hidden; }
+.qnav-tabs span:first-child { border-left: 0; }
+.qnav-tabs span.cur { color: #fff3da; background: var(--seal); }
+.qnav-img { position: relative; height: var(--navh); background-color: #a88c62; background-size: 100% 100%; background-repeat: no-repeat; cursor: pointer; overflow: hidden; }
+.qnav-box { position: absolute; top: 0; height: 100%; min-width: 5px; box-sizing: border-box; border: 2px solid #c8301c; background: rgba(255, 244, 214, .2); box-shadow: 0 0 0 1px rgba(255, 240, 210, .65), 0 0 0 2000px rgba(40, 26, 12, .26); pointer-events: none; border-radius: 1px; }
+/* 视角面板 */
+.qpanel { position: absolute; right: max(12px, env(safe-area-inset-right)); bottom: calc(var(--navh) + 34px + env(safe-area-inset-bottom)); width: 216px; background: var(--paper); border: 1px solid var(--line); border-radius: 2px; box-shadow: 0 3px 14px rgba(50, 34, 18, .2); color: var(--ink); }
+.qp-head { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 6px 12px; margin: 0; font-size: 16px; letter-spacing: .4em; background: none; border: 0; cursor: pointer; text-align: left; }
+.qp-head i { width: 8px; height: 8px; border-right: 1.5px solid #5a4532; border-bottom: 1.5px solid #5a4532; transform: rotate(45deg) translate(-2px, -2px); transition: transform .2s ease; }
+.qpanel.shut { width: auto; }
+.qpanel.shut .qp-head i { transform: rotate(-135deg) translate(-2px, -2px); margin-left: 6px; }
+.qpanel.shut .qp-body { display: none; }
+.qp-body { padding: 2px 12px 11px; border-top: 1px solid var(--line); }
+.qp-body label { display: flex; align-items: center; gap: 9px; margin-top: 8px; font-size: 14.5px; letter-spacing: .12em; }
+.qp-body label span { flex: none; }
+.qp-body input[type=range] { flex: 1; min-width: 0; height: 22px; margin: 0; background: none; -webkit-appearance: none; appearance: none; cursor: pointer; touch-action: none; }
+.qp-body input[type=range]::-webkit-slider-runnable-track { height: 2px; background: rgba(60, 44, 30, .55); }
+.qp-body input[type=range]::-moz-range-track { height: 2px; background: rgba(60, 44, 30, .55); }
+.qp-body input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 13px; height: 13px; margin-top: -5.5px; border-radius: 50%; background: var(--seal); border: 1.5px solid #f0e2c2; box-shadow: 0 1px 3px rgba(40, 26, 12, .4); }
+.qp-body input[type=range]::-moz-range-thumb { width: 11px; height: 11px; border-radius: 50%; background: var(--seal); border: 1.5px solid #f0e2c2; }
+.qp-btns { display: flex; gap: 8px; margin-top: 11px; }
+.qp-btns button { flex: 1; padding: 4px 0 5px; font-size: 14.5px; letter-spacing: .3em; text-indent: .3em; background: rgba(240, 226, 194, .6); border: 1px solid rgba(64, 46, 28, .5); border-radius: 2px; cursor: pointer; }
+.qp-btns button.on { background: var(--seal); color: #f6e9cc; border-color: #6d2218; }
+.qp-btns button:active { transform: translateY(1px); }
+#ui button:focus-visible, #ui input:focus-visible { outline: 2px solid var(--seal); outline-offset: 2px; }
+@media (max-width: 760px) {
+  .qcap { max-width: 66vw; } .qcap-p { line-height: 1.6; }
+  .qnav-tabs span { font-size: 12px; letter-spacing: .12em; text-indent: .12em; }
+  .qpanel { width: 196px; } .qlab b { font-size: 12.5px; } .qlab.big b { font-size: 14px; }
+  .qt-sub { display: none; }
+  .qhint { bottom: calc(var(--navh) + 92px + env(safe-area-inset-bottom)); }
+}

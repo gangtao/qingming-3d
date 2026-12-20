@@ -44,15 +44,17 @@
 | [`deepseek/`](deepseek/) | DeepSeek（网页版，版本号不详） | chat.deepseek.com 对话，没有运行环境 | 13 | 有，补一个缺失的几何体 |
 | [`deepseek-v4.1-flash/`](deepseek-v4.1-flash/) | DeepSeek V4.1 Flash | WorkBuddy AI 会话，有运行环境，自己构建并用无头 Chrome 截图自查 | 1 | 无 |
 | [`hy4-flash/`](hy4-flash/) | Hy4 Flash | WorkBuddy AI 会话，有运行环境，自己构建并用无头 Chrome 截图自查 | 1 | 无 |
+| [`qwen4-max/`](qwen4-max/) | Qwen4-Max | WorkBuddy AI 会话，有运行环境，自己构建并用无头 Chrome 截图自查 | 1 | 无 |
 
 比较时请留意条件并不完全对等：
 
 - `fable-5.2/` 经八轮对话逐步完成。`fable-5.2-ink/` 和 `gpt-6-3-astra-ultra-motion/` 分别在多轮版和 ultra 版基础上按反馈继续改进。比较一轮生成的结果时，请看 Fable 的一次性版和 Astra 的 ultra 原版。
-- Claude 的四个一轮版、各 Astra 版、两个 Gemini 版、DeepSeek V4.1 Flash 和 Hy4 Flash 有运行环境，可以自己构建、改错；网页版 DeepSeek 只能在对话里写代码，不能运行。
+- Claude 的四个一轮版、各 Astra 版、两个 Gemini 版、DeepSeek V4.1 Flash、Hy4 Flash 和 Qwen4-Max 有运行环境，可以自己构建、改错；网页版 DeepSeek 只能在对话里写代码，不能运行。
 - `fable-5.2-max/` 也是一轮生成，同样有运行环境，和一次性版用的是同一个模型。差别在运行方式：它是在 Claude Code 主会话里以 max 推理强度做的，用时和 token 都多出很多（见[对照数据](#对照数据)）。
 - DeepSeek 打不开参照图的 GitHub 链接，全卷图是后来在对话里另外附上的。
 - DeepSeek V4.1 Flash 是同一个模型在 WorkBuddy AI 里做的，和网页版 DeepSeek 的差别在运行环境，不是模型版本的新旧对比。它直接复用了仓库里已有的 three.js r128、霞鹜文楷完整字库和 `ref/overview.jpg`，字体没有做子集。
 - Hy4 Flash 也在 WorkBuddy AI 里做，同样复用仓库里已有的 three.js 和字体。它按原画的阅读方向布置场景（左边城门、右边郊野），缩略图不用翻转。
+- Qwen4-Max 同样在 WorkBuddy AI 里做、复用仓库素材，也按原画方向布置（左城门、右郊野）。它给每艘摇橹的船配了可见的船工，补上了前两版“摇橹船没有船工”的缺项；这一版不在免费期内，实际扣了信用点（见[对照数据](#对照数据)）。
 
 ## 全卷全景
 
@@ -122,11 +124,15 @@
 
 [![Hy4 Flash 全卷全景](hy4-flash/preview/panorama.jpg)](hy4-flash/)
 
+**Qwen4-Max**
+
+[![Qwen4-Max 全卷全景](qwen4-max/preview/panorama.jpg)](qwen4-max/)
+
 截图说明：
 
 - 为避开各版缩放上限和远景雾的影响，统一机位的截图用无头浏览器加载各版场景，另设镜头并关闭远景雾。场景本身没有改动。Opus 页面上叠的那层绢纹照原样叠回。
 - ultra 动态版也可以在页面内直接缩放至全卷。[界面截图](gpt-6-3-astra-ultra-motion/preview/panorama.jpg)保留了操作面板，俯角与上方对照图不同。
-- 观看方向取各版页面默认的方向。Haiku 和两版 DeepSeek 的场景里卷首（郊野）在左、城门在右，和原画左右相反，这是它们本来的布局。Hy4 Flash 则把城门放在左、郊野放在右，和原画全卷缩略图一致。
+- 观看方向取各版页面默认的方向。Haiku 和两版 DeepSeek 的场景里卷首（郊野）在左、城门在右，和原画左右相反，这是它们本来的布局。Hy4 Flash 和 Qwen4-Max 则把城门放在左、郊野放在右，和原画全卷缩略图一致。
 - 各版场景的进深不同，图片按各自内容裁掉了上下的空地，所以高度不一样。
 - 多轮版平时只显示镜头附近的分块，截图时把全部分块都显示了出来。
 - 软件渲染下 Gemini 两版会自己关掉阴影和抗锯齿。
@@ -151,6 +157,7 @@
 | DeepSeek | 148 | 9 | 6 | 29 | 页面实测 |
 | DeepSeek V4.1 Flash | 1045 | 79 | 16 | 132 | 页面实测 |
 | Hy4 Flash | 801 | 70 | 15 | 90 | 页面实测 |
+| Qwen4-Max | 763 | 74 | 15 | 70 | 页面实测 |
 
 - “模型自报”是各模型完成时自己汇报的数字，没有逐项核对。
 - “页面实测”是在页面里数的（DeepSeek 用修复后的页面）：加载时创建人物、牲口、船和房屋的函数各被调用了多少次。细分见各自目录的说明。
@@ -173,6 +180,7 @@
 | DeepSeek | 不详（网页版） | 14 | 0 | 不详 | 不详 | — | 不详 | 不详 |
 | DeepSeek V4.1 Flash | `deepseek-v4.1-flash` | 119 | 148 | 188,485 | 293,593 | 18,580,736 | 19,062,814 | 28 分 53 秒 |
 | Hy4 Flash | `hy4-flash-free` | 90 | 97 | 71,160 | 221,049 | 16,020,736 | 16,312,945 | 18 分 16 秒 |
+| Qwen4-Max | `qwen4-max` | 49 | 78 | 60,623 | 158,194 | 5,678,848 | 5,897,665 | 16 分 31 秒 |
 
 “新输入”是没有命中缓存的输入加上写入缓存的部分。“缓存读取”是每一步重复带上的对话上下文，按次累计，所以数字很大，计费时比新输入便宜得多。
 
@@ -190,6 +198,7 @@
 - **DeepSeek**：网页版不显示 token 数和用时，这两项无法统计。能数的只有文字量，14 次回答合计约 33.8 万字符。
 - **DeepSeek V4.1 Flash**：取 WorkBuddy AI 本机会话记录，从收到制作要求（09:46:29）到创建 PR（10:15:22）按响应逐条加总，不含此前的问答和之后的评审沟通。模型调用 119 次，均记为 `deepseek-v4.1-flash`，其中包含中途自动压缩上下文后的续做。工具调用按记录条数计 148 次（Bash 75、看图 35、写文件 18、改文件 12、读文件 8）。输出含 94,535 个推理 token。用时取这段记录的首尾跨度，包含构建、无头浏览器截图和自查。页面实测的规模数字细分见[该目录的说明](deepseek-v4.1-flash/README.md)。
 - **Hy4 Flash**：同一份会话记录，从切换模型（09:30:13）到生成完预览截图，不含最后的 PR 收尾。模型调用 90 次，均记为 `hy4-flash-free`；工具调用 97 次。用时 18 分 16 秒，包含构建、无头浏览器自查和截图。这一版和 DeepSeek V4.1 Flash 都在限时免费期内，实际扣费为 0；按原价分别相当于约 6.58 和 25.45 个信用点，不能当作实际成本比较。细分见[该目录的说明](hy4-flash/README.md)。
+- **Qwen4-Max**：同一份会话记录，从收到制作要求（11:55:30）到生成完预览截图，不含之后的 PR 收尾。模型调用 49 次，均记为 `qwen4-max`；工具调用 78 次（Bash 19、改文件 24、写文件 12、看图 12、读文件 5、任务管理 6）。输出含 14,914 个推理 token。用时 16 分 31 秒，包含构建、无头浏览器自查和截图。这一版不在限时免费期内，实际扣费约 86.56 个信用点。页面实测的规模数字细分见[该目录的说明](qwen4-max/README.md)。
 - **多轮版 `fable-5.2/`**：是在一个同时做别的事的长对话里改出来的，用量分不开，没有列入。
 
 ## 各版本是怎么做出来的
@@ -343,6 +352,22 @@ Chrome 断网加载后，按创建次数统计了 1328 个人物、47 头牲畜�
 
 [郊野春色](hy4-flash/preview/country.jpg) · [码头泊船](hy4-flash/preview/boat.jpg) · [汴河虹桥](hy4-flash/preview/bridge.jpg) · [桥上人物](hy4-flash/preview/figures.jpg) · [孙羊正店](hy4-flash/preview/street.jpg) · [城门街市](hy4-flash/preview/city.jpg) · [街市题签](hy4-flash/preview/names.jpg) · [窄屏视图](hy4-flash/preview/mobile.jpg)
 
+### Qwen4-Max
+
+[打开三维长卷](qwen4-max/index.html) · [全卷全景](qwen4-max/preview/panorama.jpg) · [使用与构建说明](qwen4-max/README.md)
+
+2026-12-20 在 WorkBuddy AI 会话里从 Hy4 Flash 切换到 Qwen4-Max 后做的，有运行环境，一轮做完，没有人工反馈。输入仍是 `PROMPT.md` 和 `ref/`，three.js r128、完整字库和全卷缩略图复用仓库里已有的文件。这一版也按原画方向布置：左边城门街市，右边郊野春色，缩略图不用翻转。
+
+从收到制作要求到生成完预览截图用时 16 分 31 秒，模型调用 49 次、工具调用 78 次，合计 5,897,665 个 token（输出 60,623，新输入 158,194，缓存读取 5,678,848）。这一版不在免费期内，实际扣费约 86.56 个信用点。
+
+静态场景合并成一份带顶点色的网格，人物、牲口、车轿用实例化绘制，一帧 63 次绘制调用、约 24.1 万个三角形。页面按创建次数统计了 763 个人物（713 个行走、20 个附着在车轿或纤绳上、18 个坐定、12 个摇橹船工）、74 头牲口、10 辆车轿、15 艘船（8 艘航行、7 艘系泊）、70 座建筑（含城楼）和 130 棵树，另有 26 个摊子和 12 把大伞。8 艘航行的船沿河道曲线走，过虹桥前放倒人字桅；2 艘由岸上纤夫拉着，6 艘摇橹的船各配 2 个可见的船工，船速随橹的相位脉动。行人靠右走，迎面侧让、慢者被超、跟车减速，每人有固定横向偏好、折返点各自错开；自查时 761 个行走者里距离小于 0.45 的约 27 到 34 对，拥挤处仍有交叠。缩放滑杆用对数刻度，近看调节更细。
+
+用 `tools/selftest.mjs` 在无头 Chrome 里跑过拖动、转视角、滚轮、导航条、滑杆、题签、复位、键盘和标题变化，全部通过，没有控制台报错；截图逐张看过。没有在真机上测过帧率。造型偏简化，十字街口两条路线垂直相交处偶尔有人重叠。
+
+在仓库根目录运行 `python3 qwen4-max/build.py` 可重建离线单页。预览和自查脚本分别是 `node qwen4-max/tools/capture.mjs` 与 `node qwen4-max/tools/selftest.mjs`，需要 `playwright-core` 和本机 Chrome。
+
+[城门街市](qwen4-max/preview/city.jpg) · [孙羊正店](qwen4-max/preview/street.jpg) · [汴河虹桥](qwen4-max/preview/bridge.jpg) · [桥上人物](qwen4-max/preview/figures.jpg) · [漕船与船工](qwen4-max/preview/boat.jpg) · [郊野春色](qwen4-max/preview/country.jpg) · [街市题签](qwen4-max/preview/names.jpg) · [窄屏视图](qwen4-max/preview/mobile.jpg)
+
 ## 发布前做过的修复
 
 DeepSeek 没有运行环境，给出的代码原样打开是黑屏。为了能对照观看，发布的 `index.html` 做了一处最小修复，原样的版本保留为 `index.original.html`。
@@ -351,7 +376,7 @@ DeepSeek 没有运行环境，给出的代码原样打开是黑屏。为了能�
 | --- | --- | --- |
 | DeepSeek | 黑屏，`THREE.CapsuleGeometry is not a constructor` | 加一段脚本补 `CapsuleGeometry` |
 
-GPT-6 Astra 的两处渲染修复（实例颜色缓冲初始化、河面抬高）见[上文](#gpt-6-astra)。Claude 各版、两个 Gemini 版、DeepSeek V4.1 Flash 和 Hy4 Flash 的代码没有人工改动；其中 Gemini 4 Carbon 导出的单页是空文件，发布的单页是用它自己的构建脚本重新打包的。
+GPT-6 Astra 的两处渲染修复（实例颜色缓冲初始化、河面抬高）见[上文](#gpt-6-astra)。Claude 各版、两个 Gemini 版、DeepSeek V4.1 Flash、Hy4 Flash 和 Qwen4-Max 的代码没有人工改动；其中 Gemini 4 Carbon 导出的单页是空文件，发布的单页是用它自己的构建脚本重新打包的。
 
 ### DeepSeek
 

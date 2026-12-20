@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>清明上河图 · 三维长卷（Hy4 Flash）</title>
+<style>
+@font-face{font-family:"LXGW WenKai";src:url(data:font/woff2;base64,<!--FONT-->) format("woff2");font-display:swap}
+:root{--ink:#2d2419;--sub:#6b5a45;--line:rgba(122,96,61,.48);--seal:#a63a24;--panel:rgba(249,241,223,.94)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#dcc9a3;color:var(--ink);font-family:"LXGW WenKai","Kaiti SC","STKaiti",KaiTi,serif;-webkit-user-select:none;user-select:none}
+#stage{position:fixed;inset:0}
+#stage canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab;outline:none}
+#stage canvas.drag{cursor:grabbing}
+.hud{position:fixed;z-index:5;pointer-events:none}
+#titleBox{left:18px;top:16px;max-width:min(45vw,430px);background:linear-gradient(180deg,rgba(249,241,223,.94),rgba(241,229,204,.88));border:1px solid var(--line);border-left:4px solid var(--seal);padding:10px 14px 11px;border-radius:3px;box-shadow:0 2px 13px rgba(60,40,20,.2)}
+#secTitle{font-size:22px;letter-spacing:.12em;line-height:1.25}
+#secDesc{font-size:13.5px;color:var(--sub);line-height:1.55;margin-top:3px}
+#vtitle{right:20px;top:18px;writing-mode:vertical-rl;font-size:30px;letter-spacing:.34em;color:#3a2a1c;text-shadow:0 1px 0 rgba(255,248,230,.75)}
+#vtitle small{display:block;font-size:11px;letter-spacing:.18em;color:var(--sub);margin-right:9px;margin-top:8px}
+#hint{left:50%;bottom:100px;transform:translateX(-50%);font-size:13px;color:#4a3a2a;background:rgba(246,236,214,.86);border:1px solid var(--line);padding:5px 14px;border-radius:20px;white-space:nowrap;transition:opacity 1.2s}
+#hint.off{opacity:0}
+#nav{left:0;right:0;bottom:0;padding:0 14px 10px;pointer-events:none}
+#navIn{position:relative;pointer-events:auto;background:rgba(40,30,20,.6);border:1px solid rgba(255,240,210,.35);border-radius:4px;padding:5px;box-shadow:0 2px 14px rgba(40,25,10,.35);cursor:pointer}
+#thumb{position:relative;height:58px;border-radius:2px;overflow:hidden;background:#c9b48c url(data:image/jpeg;base64,<!--SCROLL-->) center/100% 100% no-repeat}
+#frame{position:absolute;top:0;bottom:0;border:2px solid #fff4d8;background:rgba(255,240,200,.16);box-shadow:0 0 0 1px rgba(166,58,36,.95),inset 0 0 0 1px rgba(166,58,36,.6);border-radius:2px;pointer-events:none;min-width:10px}
+.sec{position:absolute;bottom:4px;transform:translateX(-50%);font-size:11px;color:#f5e7c9;background:rgba(48,32,18,.8);padding:0 8px;border-radius:2px;white-space:nowrap;pointer-events:none;letter-spacing:.08em;line-height:16px}
+#panel{position:fixed;right:14px;bottom:94px;width:216px;background:linear-gradient(180deg,rgba(249,241,223,.96),rgba(240,228,203,.93));border:1px solid var(--line);border-radius:4px;box-shadow:0 2px 12px rgba(60,40,20,.2);z-index:6;font-size:13px;overflow:hidden}
+#panelHead{display:flex;justify-content:space-between;align-items:center;padding:7px 12px;background:rgba(166,58,36,.93);color:#fdf2dd;letter-spacing:.2em;cursor:pointer}
+#panelBody{padding:9px 12px 11px}
+#panel.collapsed #panelBody{display:none}
+.row{display:flex;align-items:center;gap:8px;margin:5px 0}
+.row label{width:32px;color:var(--sub)}
+.row input[type=range]{flex:1;accent-color:#a63a24;height:16px}
+.btns{display:flex;gap:8px;margin-top:8px}
+.btns button{flex:1;font-family:inherit;font-size:13px;padding:5px 0;border:1px solid var(--line);background:#fbf3e0;color:var(--ink);border-radius:3px;cursor:pointer;letter-spacing:.12em}
+.btns button.on{background:#a63a24;color:#fff3df;border-color:#a63a24}
+#labels{position:fixed;inset:0;pointer-events:none;z-index:4;overflow:hidden}
+.tag{position:absolute;transform:translate(-50%,-100%);background:rgba(250,242,224,.94);border:1px solid rgba(120,90,50,.6);color:#3a2a1a;font-size:13px;padding:1px 8px;border-radius:2px;white-space:nowrap;letter-spacing:.08em;box-shadow:0 1px 4px rgba(60,40,20,.25);display:none}
+.tag:after{content:"";position:absolute;left:50%;bottom:-6px;margin-left:-4px;border:4px solid transparent;border-top-color:rgba(120,90,50,.6);border-bottom:0}
+.tag.big{font-size:15px;background:rgba(166,58,36,.92);color:#fff1d8;border-color:#7d2718}
+#loading{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;background:#dcc9a3;font-size:20px;letter-spacing:.3em;color:#5a4632;transition:opacity .5s}
+#loading.off{opacity:0;pointer-events:none}
+body.clean .hud,body.clean #panel,body.clean #nav,body.clean #labels{display:none!important}
+@media (max-width:720px){#secTitle{font-size:18px}#secDesc{font-size:12px}#titleBox{max-width:56vw;left:10px;top:10px;padding:8px 10px}#vtitle{font-size:22px;right:12px;top:12px}#thumb{height:42px}#panel{width:190px;right:8px;bottom:84px}#hint{font-size:11px;bottom:138px;left:10px;transform:none;max-width:62vw;white-space:normal;text-align:left}}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div id="labels"></div>
+<div class="hud" id="titleBox"><div id="secTitle">清明上河图</div><div id="secDesc">正在展开长卷……</div></div>
+<div class="hud" id="vtitle">清明上河图<small>三维长卷 · Hy4 Flash</small></div>
+<div class="hud" id="hint">左键拖动平移 · 右键或 Shift 拖动转视角 · 滚轮缩放</div>
+<div class="hud" id="nav"><div id="navIn"><div id="thumb"><div id="frame"></div></div><span class="sec" style="left:8%">城门街市</span><span class="sec" style="left:47%">汴河虹桥</span><span class="sec" style="left:88%">郊野春色</span></div></div>
+<div id="panel"><div id="panelHead"><span>视角</span><span id="panelToggle">▾</span></div><div id="panelBody">
+<div class="row"><label>缩放</label><input id="rngZoom" type="range" min="0" max="100" value="50"></div>
+<div class="row"><label>俯仰</label><input id="rngPitch" type="range" min="0" max="100" value="50"></div>
+<div class="row"><label>旋转</label><input id="rngYaw" type="range" min="0" max="100" value="50"></div>
+<div class="btns"><button id="btnTags" class="on">题签</button><button id="btnReset">复位</button></div>
+</div></div>
+<div id="loading">正在展开长卷……</div>
+<script><!--LIBRARY--></script>
+<script>
+<!--CODE-->
+</script>
+</body>
+</html>

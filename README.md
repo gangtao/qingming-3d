@@ -42,13 +42,15 @@
 | [`gemini-4-hydrogen/`](gemini-4-hydrogen/) | Gemini 4 Hydrogen | Google AI Studio 应用构建，有运行环境，自己截图自查 | 1 | 无 |
 | [`gemini-4-carbon/`](gemini-4-carbon/) | Gemini 4 Carbon | Google AI Studio 应用构建，有运行环境 | 1 | 无（单页由它的构建脚本重新打包） |
 | [`deepseek/`](deepseek/) | DeepSeek（网页版，版本号不详） | chat.deepseek.com 对话，没有运行环境 | 13 | 有，补一个缺失的几何体 |
+| [`deepseek-v4.1-flash/`](deepseek-v4.1-flash/) | DeepSeek V4.1 Flash | WorkBuddy AI 会话，有运行环境，自己构建并用无头 Chrome 截图自查 | 1 | 无 |
 
 比较时请留意条件并不完全对等：
 
 - `fable-5.2/` 经八轮对话逐步完成。`fable-5.2-ink/` 和 `gpt-6-3-astra-ultra-motion/` 分别在多轮版和 ultra 版基础上按反馈继续改进。比较一轮生成的结果时，请看 Fable 的一次性版和 Astra 的 ultra 原版。
-- Claude 的四个一轮版、各 Astra 版和两个 Gemini 版有运行环境，可以自己构建、改错；DeepSeek 只能在对话里写代码，不能运行。
+- Claude 的四个一轮版、各 Astra 版、两个 Gemini 版和 DeepSeek V4.1 Flash 有运行环境，可以自己构建、改错；网页版 DeepSeek 只能在对话里写代码，不能运行。
 - `fable-5.2-max/` 也是一轮生成，同样有运行环境，和一次性版用的是同一个模型。差别在运行方式：它是在 Claude Code 主会话里以 max 推理强度做的，用时和 token 都多出很多（见[对照数据](#对照数据)）。
 - DeepSeek 打不开参照图的 GitHub 链接，全卷图是后来在对话里另外附上的。
+- DeepSeek V4.1 Flash 是同一个模型在 WorkBuddy AI 里做的，和网页版 DeepSeek 的差别在运行环境，不是模型版本的新旧对比。它直接复用了仓库里已有的 three.js r128、霞鹜文楷完整字库和 `ref/overview.jpg`，字体没有做子集。
 
 ## 全卷全景
 
@@ -110,11 +112,15 @@
 
 [![DeepSeek 全卷全景](deepseek/preview/panorama.jpg)](deepseek/)
 
+**DeepSeek V4.1 Flash**
+
+[![DeepSeek V4.1 Flash 全卷全景](deepseek-v4.1-flash/preview/panorama.jpg)](deepseek-v4.1-flash/)
+
 截图说明：
 
 - 为避开各版缩放上限和远景雾的影响，统一机位的截图用无头浏览器加载各版场景，另设镜头并关闭远景雾。场景本身没有改动。Opus 页面上叠的那层绢纹照原样叠回。
 - ultra 动态版也可以在页面内直接缩放至全卷。[界面截图](gpt-6-3-astra-ultra-motion/preview/panorama.jpg)保留了操作面板，俯角与上方对照图不同。
-- 观看方向取各版页面默认的方向。Haiku 和 DeepSeek 的场景里卷首（郊野）在左、城门在右，和原画左右相反，这是它们本来的布局。
+- 观看方向取各版页面默认的方向。Haiku、DeepSeek 和 DeepSeek V4.1 Flash 的场景里卷首（郊野）在左、城门在右，和原画左右相反，这是它们本来的布局。
 - 各版场景的进深不同，图片按各自内容裁掉了上下的空地，所以高度不一样。
 - 多轮版平时只显示镜头附近的分块，截图时把全部分块都显示了出来。
 - 软件渲染下 Gemini 两版会自己关掉阴影和抗锯齿。
@@ -137,6 +143,7 @@
 | Gemini 4 Hydrogen | 329 | 32 | 17 | 43 | 页面实测 |
 | Gemini 4 Carbon | 607 | 29 | 17 | 44 | 页面实测 |
 | DeepSeek | 148 | 9 | 6 | 29 | 页面实测 |
+| DeepSeek V4.1 Flash | 1045 | 79 | 16 | 132 | 页面实测 |
 
 - “模型自报”是各模型完成时自己汇报的数字，没有逐项核对。
 - “页面实测”是在页面里数的（DeepSeek 用修复后的页面）：加载时创建人物、牲口、船和房屋的函数各被调用了多少次。细分见各自目录的说明。
@@ -157,6 +164,7 @@
 | Gemini 4 Hydrogen | `gemini-4-hydrogen` | 不详 | 不详 | 不详 | 不详 | — | 不详 | 7 分 21 秒（页面显示） |
 | Gemini 4 Carbon | `gemini-4-carbon` | 不详 | 不详 | 不详 | 不详 | — | 不详 | 50 分 9 秒（页面显示） |
 | DeepSeek | 不详（网页版） | 14 | 0 | 不详 | 不详 | — | 不详 | 不详 |
+| DeepSeek V4.1 Flash | `deepseek-v4.1-flash` | 不详 | 不详 | 不详 | 不详 | — | 不详 | 不详 |
 
 “新输入”是没有命中缓存的输入加上写入缓存的部分。“缓存读取”是每一步重复带上的对话上下文，按次累计，所以数字很大，计费时比新输入便宜得多。
 
@@ -172,6 +180,7 @@
 - **Gemini 4 Hydrogen**：AI Studio 的应用构建页面不显示 token 用量，也看不到模型调用和工具调用次数。用时取页面上显示的 “Ran for 7m 21s”；项目缓存里参照图和自查截图的时间戳前后跨了约 16 分钟。
 - **Gemini 4 Carbon**：同样是 AI Studio 的应用构建页面，不显示 token 用量和调用次数。用时取页面上显示的 “Ran for 50m 9s”。
 - **DeepSeek**：网页版不显示 token 数和用时，这两项无法统计。能数的只有文字量，14 次回答合计约 33.8 万字符。
+- **DeepSeek V4.1 Flash**：WorkBuddy AI 界面没有导出用量，模型调用、工具调用、token 和用时都无法统计。上面的数量是在成品页面里按创建次数数的：人物含 38 个坐着的，船含 7 艘系泊的，建筑含城楼 1 座，细分见[该目录的说明](deepseek-v4.1-flash/README.md)。
 - **多轮版 `fable-5.2/`**：是在一个同时做别的事的长对话里改出来的，用量分不开，没有列入。
 
 ## 各版本是怎么做出来的
@@ -293,6 +302,20 @@ Chrome 断网加载后，按创建次数统计了 1328 个人物、47 头牲畜�
 
 来自 DeepSeek 网页版的一次对话，开了联网搜索。它每轮只做一步，靠“已确认”“继续”“先做细节”“做性能优化”这类简短回复推进，共 13 轮，每轮都重新给出一份完整的单页 HTML，收录的是最后一份。详见[该目录的说明](deepseek/README.md)。
 
+### DeepSeek V4.1 Flash
+
+[打开三维长卷](deepseek-v4.1-flash/index.html) · [全卷全景](deepseek-v4.1-flash/preview/panorama.jpg) · [使用与构建说明](deepseek-v4.1-flash/README.md)
+
+2026-12-20 在 WorkBuddy AI 会话里做的，模型 `deepseek-v4.1-flash`，有运行环境，一轮做完，没有人工反馈。输入是 `PROMPT.md` 和 `ref/`，three.js r128、霞鹜文楷完整字库和全卷缩略图复用仓库里已有的文件。源码按 11 个模块写在 `src/` 里，`build.py` 只用 Python 标准库把它们拼成单页。
+
+开场停在虹桥，向左是郊野，向右是城门街市。静态场景合并成一份带顶点色的网格，人物、牲口、车轿用实例化绘制，一帧 29 次绘制调用、约 47 万个三角形。页面按创建次数统计了 1045 个人物（其中 38 个坐在店前摊边）、79 头牲口、11 辆车轿、16 艘船（9 艘航行、7 艘系泊）、132 座建筑（含城楼）和 109 棵树，另有 71 个摊子和 36 把大伞。9 艘航行的船沿河道曲线走，过虹桥前放倒桅杆，其中 3 艘由岸上的纤夫拉着。行人沿路线靠右走，迎面侧让、慢者被超、跟车减速；自查时 978 个行走者里距离小于 0.45 的约 19 对，拥挤处仍有交叠。
+
+用 `tools/selftest.mjs` 在无头 Chrome 里跑过拖动、转视角、滚轮、导航条、滑杆、题签、复位、键盘和标题变化，全部通过，没有控制台报错；截图逐张看过。没有在真机上测过帧率。长卷左右与原画相反（郊野在左），底部缩略图做了水平翻转来对齐场景和段名。6 艘摇橹的船没有配摇橹的船工。
+
+在仓库根目录运行 `python3 deepseek-v4.1-flash/build.py` 可重建离线单页。修改界面后重新截图用 `node deepseek-v4.1-flash/tools/capture.mjs`，交互自查用 `node deepseek-v4.1-flash/tools/selftest.mjs`，两者需要 `playwright-core` 和本机 Chrome。
+
+[郊野春色](deepseek-v4.1-flash/preview/country.jpg) · [码头泊船](deepseek-v4.1-flash/preview/boat.jpg) · [汴河虹桥](deepseek-v4.1-flash/preview/bridge.jpg) · [桥上人物](deepseek-v4.1-flash/preview/figures.jpg) · [孙羊正店](deepseek-v4.1-flash/preview/street.jpg) · [城门街市](deepseek-v4.1-flash/preview/city.jpg) · [街市题签](deepseek-v4.1-flash/preview/names.jpg) · [窄屏视图](deepseek-v4.1-flash/preview/mobile.jpg)
+
 ## 发布前做过的修复
 
 DeepSeek 没有运行环境，给出的代码原样打开是黑屏。为了能对照观看，发布的 `index.html` 做了一处最小修复，原样的版本保留为 `index.original.html`。
@@ -301,7 +324,7 @@ DeepSeek 没有运行环境，给出的代码原样打开是黑屏。为了能�
 | --- | --- | --- |
 | DeepSeek | 黑屏，`THREE.CapsuleGeometry is not a constructor` | 加一段脚本补 `CapsuleGeometry` |
 
-GPT-6 Astra 的两处渲染修复（实例颜色缓冲初始化、河面抬高）见[上文](#gpt-6-astra)。Claude 各版和两个 Gemini 版的代码没有人工改动；其中 Gemini 4 Carbon 导出的单页是空文件，发布的单页是用它自己的构建脚本重新打包的。
+GPT-6 Astra 的两处渲染修复（实例颜色缓冲初始化、河面抬高）见[上文](#gpt-6-astra)。Claude 各版、两个 Gemini 版和 DeepSeek V4.1 Flash 的代码没有人工改动；其中 Gemini 4 Carbon 导出的单页是空文件，发布的单页是用它自己的构建脚本重新打包的。
 
 ### DeepSeek
 

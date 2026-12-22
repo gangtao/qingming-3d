@@ -1,0 +1,19 @@
+// 行人避让：逐步推进，量任意两个动体的圆是否相交、是否踩进房屋树木水面、有没有长时间堵死
+// 用法：node check-crowd.js [模拟秒数=300]
+const open = require('./lib'); const T = +process.argv[2] || 300;
+open(async p => {
+  const acc = { t: 0, samples: 0, pairs: 0, bodies: 0, over: {}, worst: 0, list: {}, wall: 0, wallWorst: 0, wallList: {}, vw: {}, jump: 0 }; const t0 = Date.now(); let prev = null, dist = {}, first = null;
+  for (let s = 0; s < T; s += 10) {
+    const r = await p.evaluate(() => { const o = { over: {}, list: [], worst: 0, wall: 0, wallWorst: 0, wl: [], vw: {}, n: 0, m: 0, jump: 0 }; let last = window.__last || new Map();
+      for (let k = 0; k < 100; k++) { QM.step(3); const B = QM.bodies(), H = new Map(); o.n++; o.m = B.length; const now = new Map();
+        for (const b of B) { const c = Math.floor(b.x / 3) + ',' + Math.floor(b.z / 3); (H.get(c) || H.set(c, []).get(c)).push(b); now.set(b.id + (b.kind === 'vehicle' || b.kind === 'beast' ? b.x.toFixed(0) : ''), [b.x, b.z, b.tel]); }
+        for (const b of B) { const cx = Math.floor(b.x / 3), cz = Math.floor(b.z / 3); for (let i = -1; i < 2; i++) for (let j = -1; j < 2; j++) for (const a of H.get((cx + i) + ',' + (cz + j)) || []) { if (a === b || a.id >= b.id || a.group === b.group || a.kind === 'still' && b.kind === 'still') continue; if (Math.abs((a.y || 0) - (b.y || 0)) > 1.6) continue; const d = a.r + b.r - Math.hypot(a.x - b.x, a.z - b.z); if (d > .015) { const key = [a.kind, b.kind].sort().join('×'); o.over[key] = (o.over[key] || 0) + 1; if (d > o.worst) o.worst = d; if (o.list.length < 6) o.list.push([a.id, b.id, key, a.what, b.what, +d.toFixed(2), Math.round(QM.U(b.x)), Math.round(QM.V(b.z))]); } }
+          if (b.kind === 'vehicle') { const c = QM.clearance(b.x, b.z); if (c < b.r - .25) { const q = Math.round(QM.U(b.x) / 20) * 20 + ',' + Math.round(QM.V(b.z) / 10) * 10; o.vw[q] = Math.max(o.vw[q] || 0, +(b.r - c).toFixed(2)); } }
+          if (b.kind === 'walker') { const c = QM.clearance(b.x, b.z); if (c < b.r - .03) { o.wall++; if (b.r - c > o.wallWorst) o.wallWorst = b.r - c; if (o.wl.length < 6) o.wl.push([b.id, +c.toFixed(2), Math.round(QM.U(b.x)), Math.round(QM.V(b.z))]); } const q = last.get(b.id); if (q && q[2] === b.tel && Math.hypot(b.x - q[0], b.z - q[1]) > .45) o.jump++; } }
+        last = now; } window.__last = last; o.w = QM.walkers(); return o; });
+    acc.samples += r.n; acc.bodies = r.m; for (const k in r.over) acc.over[k] = (acc.over[k] || 0) + r.over[k]; acc.worst = Math.max(acc.worst, r.worst); for (const l of r.list) if (Object.keys(acc.list).length < 30) acc.list[l[0] + '/' + l[1]] = l.slice(2); acc.wall += r.wall; acc.wallWorst = Math.max(acc.wallWorst, r.wallWorst); for (const l of r.wl) if (Object.keys(acc.wallList).length < 15) acc.wallList[l[0]] = l.slice(1); acc.jump += r.jump; for (const k in r.vw) acc.vw[k] = Math.max(acc.vw[k] || 0, r.vw[k]);
+    if (prev) for (const w of r.w) { const q = prev.get(w.id); if (q) (dist[w.id] = dist[w.id] || []).push(Math.hypot(w.x - q.x, w.z - q.z)); } prev = new Map(r.w.map(w => [w.id, w]));
+  }
+  const slow = [], all = Object.entries(dist); let mv = 0, ct = 0; for (const [id, a] of all) { const m = a.reduce((x, y) => x + y, 0) / a.length / 10; mv += m; ct++; if (a.slice(-3).every(x => x < .5)) slow.push([id, Math.round(await p.evaluate(i => { const w = QM.walkers().find(w => w.id === i); return QM.U(w.x); }, id)), Math.round(await p.evaluate(i => QM.V(QM.walkers().find(w => w.id === i).z), id))]); }
+  console.log(JSON.stringify({ 模拟秒: T, 采样次数: acc.samples, 动体圆数: acc.bodies, 相交: acc.over, 最深: +acc.worst.toFixed(3), 例: acc.list, 踩墙: acc.wall, 踩墙最深: +acc.wallWorst.toFixed(3), 踩墙例: acc.wallList, 车马擦碰固定物: acc.vw, 瞬移: acc.jump, 画外换人: await p.evaluate(() => QM.SIM.recycled), 行人平均净速: +(mv / ct).toFixed(2), 末30秒几乎没动: slow.length, 停者: slow.slice(0, 30), 用时秒: Math.round((Date.now() - t0) / 1000) }, null, 1));
+});

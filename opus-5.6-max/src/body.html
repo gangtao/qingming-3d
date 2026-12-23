@@ -1,0 +1,16 @@
+<canvas id="gl" tabindex="0" aria-label="清明上河图三维长卷"></canvas>
+<div id="tags" aria-hidden="true"></div>
+<header id="where"><h2 id="wsec"></h2><p id="wtxt"></p></header>
+<h1 id="title">清明上河图</h1>
+<div id="hint"></div>
+<section id="panel">
+  <button id="ptog" aria-expanded="true" aria-controls="pbody">视角</button>
+  <div id="pbody">
+    <label><span>缩放</span><input id="rz" type="range" min="0" max="1000" step="1" aria-label="缩放"><output id="oz"></output></label>
+    <label><span>俯仰</span><input id="rp" type="range" min="3" max="86" step="1" aria-label="俯仰"><output id="op"></output></label>
+    <label><span>旋转</span><input id="rr" type="range" min="-180" max="180" step="1" aria-label="旋转"><output id="or"></output></label>
+    <div class="btns"><button id="btag" aria-pressed="false">题签</button><button id="brst">复位</button></div>
+  </div>
+</section>
+<nav id="nav" aria-label="全卷导航"><div id="secs"></div><div id="strip"><img id="navimg" alt="清明上河图全卷缩略" draggable="false"><i id="dl"></i><i id="dr"></i><b id="frame"></b></div></nav>
+<div id="load"><b>清明上河图</b><i id="loadt">展卷……</i><u><s id="loadb"></s></u></div>

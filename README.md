@@ -47,11 +47,12 @@
 | [`deepseek-v4.1-flash/`](deepseek-v4.1-flash/) | DeepSeek V4.1 Flash | WorkBuddy AI 会话，有运行环境，自己构建并用无头 Chrome 截图自查 | 1 | 无 |
 | [`hy4-flash/`](hy4-flash/) | Hy4 Flash | WorkBuddy AI 会话，有运行环境，自己构建并用无头 Chrome 截图自查 | 1 | 无 |
 | [`qwen4-max/`](qwen4-max/) | Qwen4-Max | WorkBuddy AI 会话，有运行环境，自己构建并用无头 Chrome 截图自查 | 1 | 无 |
+| [`kimi-k3.2-flash/`](kimi-k3.2-flash/) | Kimi K3.2 Flash | WorkBuddy AI 会话，有运行环境，自己构建并用无头 Chrome 截图自查 | 1 | 无 |
 
 比较时请留意条件并不完全对等：
 
 - `fable-5.2/` 经八轮对话逐步完成。`fable-5.2-ink/` 和 `gpt-6-3-astra-ultra-motion/` 分别在多轮版和 ultra 版基础上按反馈继续改进。比较一轮生成的结果时，请看 Fable 的一次性版和 Astra 的 ultra 原版。
-- Claude 的四个一轮版、各 Astra 版、两个 Gemini 版、DeepSeek V4.1 Flash、Hy4 Flash 和 Qwen4-Max 有运行环境，可以自己构建、改错；网页版 DeepSeek 只能在对话里写代码，不能运行。
+- Claude 的四个一轮版、各 Astra 版、两个 Gemini 版、DeepSeek V4.1 Flash、Hy4 Flash、Qwen4-Max 和 Kimi K3.2 Flash 有运行环境，可以自己构建、改错；网页版 DeepSeek 只能在对话里写代码，不能运行。
 - `fable-5.2-max/` 也是一轮生成，同样有运行环境，和一次性版用的是同一个模型。差别在运行方式：它是在 Claude Code 主会话里以 max 推理强度做的，用时和 token 都多出很多（见[对照数据](#对照数据)）。
 - `opus-5.6/` 和 Claude 的四个一轮版做法相同，但用的是 2026-12-18 补充后的提示词，多了行人避让和船只航行两条要求，任务说明也要求它用脚本检查这两条。和 Opus 5.5 比较时，这两方面的差别有一部分来自提示词。
 - `opus-5.6-max/` 和 `opus-5.6/` 的模型、提示词、素材相同，任务说明除目录名外一字不差，差别只在推理强度：前者设为 max，后者是默认强度。两版各只做了一次，差别里也有偶然的成分。任务说明里有“慢工出细活，不赶时间，发现不好就改”，没有给停止标准：默认强度那版 2 小时 20 分停下，max 版 25 小时才停下。
@@ -59,6 +60,7 @@
 - DeepSeek V4.1 Flash 是同一个模型在 WorkBuddy AI 里做的，和网页版 DeepSeek 的差别在运行环境，不是模型版本的新旧对比。它直接复用了仓库里已有的 three.js r128、霞鹜文楷完整字库和 `ref/overview.jpg`，字体没有做子集。
 - Hy4 Flash 也在 WorkBuddy AI 里做，同样复用仓库里已有的 three.js 和字体。它按原画的阅读方向布置场景（左边城门、右边郊野），缩略图不用翻转。
 - Qwen4-Max 同样在 WorkBuddy AI 里做、复用仓库素材，也按原画方向布置（左城门、右郊野）。它给每艘摇橹的船配了可见的船工，补上了前两版“摇橹船没有船工”的缺项；这一版不在免费期内，实际扣了信用点（见[对照数据](#对照数据)）。
+- Kimi K3.2 Flash 也在 WorkBuddy AI 里做，只读 `PROMPT.md` 和 `ref/`，没有读其他版本的代码。它复用仓库里的 three.js r128 和 `ref/overview.jpg`，字体另做了子集（248 KB）。方向与 Qwen4-Max 一致（左城门、右郊野，缩略图不翻转）。它自带 38 项离线自查，全部通过后才发布；会话记录里实际扣费信用点为 0（见[对照数据](#对照数据)）。
 
 ## 全卷全景
 
@@ -140,11 +142,15 @@
 
 [![Qwen4-Max 全卷全景](qwen4-max/preview/panorama.jpg)](qwen4-max/)
 
+**Kimi K3.2 Flash**
+
+[![Kimi K3.2 Flash 全卷全景](kimi-k3.2-flash/preview/panorama.jpg)](kimi-k3.2-flash/)
+
 截图说明：
 
 - 为避开各版缩放上限和远景雾的影响，统一机位的截图用无头浏览器加载各版场景，另设镜头并关闭远景雾。场景本身没有改动。Opus 页面上叠的那层绢纹照原样叠回。
 - ultra 动态版也可以在页面内直接缩放至全卷。[界面截图](gpt-6-3-astra-ultra-motion/preview/panorama.jpg)保留了操作面板，俯角与上方对照图不同。
-- 观看方向取各版页面默认的方向。Haiku 和两版 DeepSeek 的场景里卷首（郊野）在左、城门在右，和原画左右相反，这是它们本来的布局。Hy4 Flash 和 Qwen4-Max 则把城门放在左、郊野放在右，和原画全卷缩略图一致。
+- 观看方向取各版页面默认的方向。Haiku 和两版 DeepSeek 的场景里卷首（郊野）在左、城门在右，和原画左右相反，这是它们本来的布局。Hy4 Flash、Qwen4-Max 和 Kimi K3.2 Flash 则把城门放在左、郊野放在右，和原画全卷缩略图一致。
 - 各版场景的进深不同，图片按各自内容裁掉了上下的空地，所以高度不一样。
 - 多轮版平时只显示镜头附近的分块，截图时把全部分块都显示了出来。
 - 软件渲染下 Gemini 两版会自己关掉阴影和抗锯齿。
@@ -172,6 +178,7 @@
 | DeepSeek V4.1 Flash | 1045 | 79 | 16 | 132 | 页面实测 |
 | Hy4 Flash | 801 | 70 | 15 | 90 | 页面实测 |
 | Qwen4-Max | 763 | 74 | 15 | 70 | 页面实测 |
+| Kimi K3.2 Flash | 1144 | 100 | 25 | 54 | 页面实测 |
 
 - “模型自报”是各模型完成时自己汇报的数字，没有逐项核对。
 - Opus 5.6 两版的数字从各自页面里的统计接口读出，收录时另行打开页面读过一次，结果一致。
@@ -198,6 +205,7 @@
 | DeepSeek V4.1 Flash | `deepseek-v4.1-flash` | 119 | 148 | 188,485 | 293,593 | 18,580,736 | 19,062,814 | 28 分 53 秒 |
 | Hy4 Flash | `hy4-flash-free` | 90 | 97 | 71,160 | 221,049 | 16,020,736 | 16,312,945 | 18 分 16 秒 |
 | Qwen4-Max | `qwen4-max` | 49 | 78 | 60,623 | 158,194 | 5,678,848 | 5,897,665 | 16 分 31 秒 |
+| Kimi K3.2 Flash | `kimi-k3.2-flash` | 316 | 574 | 571,764 | 1,602,725 | 45,642,496 | 47,816,985 | 3 小时 0 分 46 秒（不含中途 7 小时 58 分 31 秒停顿） |
 
 “新输入”是没有命中缓存的输入加上写入缓存的部分。“缓存读取”是每一步重复带上的对话上下文，按次累计，所以数字很大，计费时比新输入便宜得多。
 
@@ -218,6 +226,7 @@
 - **DeepSeek V4.1 Flash**：取 WorkBuddy AI 本机会话记录，从收到制作要求（09:46:29）到创建 PR（10:15:22）按响应逐条加总，不含此前的问答和之后的评审沟通。模型调用 119 次，均记为 `deepseek-v4.1-flash`，其中包含中途自动压缩上下文后的续做。工具调用按记录条数计 148 次（Bash 75、看图 35、写文件 18、改文件 12、读文件 8）。输出含 94,535 个推理 token。用时取这段记录的首尾跨度，包含构建、无头浏览器截图和自查。页面实测的规模数字细分见[该目录的说明](deepseek-v4.1-flash/README.md)。
 - **Hy4 Flash**：同一份会话记录，从切换模型（09:30:13）到生成完预览截图，不含最后的 PR 收尾。模型调用 90 次，均记为 `hy4-flash-free`；工具调用 97 次。用时 18 分 16 秒，包含构建、无头浏览器自查和截图。这一版和 DeepSeek V4.1 Flash 都在限时免费期内，实际扣费为 0；按原价分别相当于约 6.58 和 25.45 个信用点，不能当作实际成本比较。细分见[该目录的说明](hy4-flash/README.md)。
 - **Qwen4-Max**：同一份会话记录，从收到制作要求（11:55:30）到生成完预览截图，不含之后的 PR 收尾。模型调用 49 次，均记为 `qwen4-max`；工具调用 78 次（Bash 19、改文件 24、写文件 12、看图 12、读文件 5、任务管理 6）。输出含 14,914 个推理 token。用时 16 分 31 秒，包含构建、无头浏览器自查和截图。这一版不在限时免费期内，实际扣费约 86.56 个信用点。页面实测的规模数字细分见[该目录的说明](qwen4-max/README.md)。
+- **Kimi K3.2 Flash**：取 WorkBuddy AI 本机会话记录，从收到制作要求（11:19:51）到创建 PR（22:19:08，GitHub `createdAt` 换算本地时区），不含此前的问答和之后的评审沟通。模型调用按携带用量记录（`providerData.usage`）的消息 ID 去重计 316 次，均记为 `kimi-k3.2-flash`（窗口内最后一笔模型调用在 22:19:03）；另有 4 次窗口内自动压缩上下文的摘要生成（11:48:06、12:33:19、21:10:12、22:09:21），摘要调用本身未写入 `usage` 记录，未计入上述模型调用次数和 token。工具调用按 `function_call` 记录条数计 574 次（`callId` 无重复：Bash 235、改文件 119、看图 101、读文件 44、Grep 30、写文件 27、任务管理 12、Glob 6）。输出含 288,042 个推理 token；“新输入”是 `inputTokens` 减 `cached_tokens`（缓存写入为 0）。用时 3 小时 0 分 46 秒，是首尾两段运行时间之和（11:19:51.519–12:35:01.372 为 1 小时 15 分 10 秒，20:33:31.958 续跑到 22:19:08.000 为 1 小时 45 分 36 秒；中间有 7 小时 58 分 31 秒无人操作停顿，首尾跨度 10 小时 59 分 16 秒），包含构建、无头浏览器自查、软件渲染截图以及 README 与 PR 收尾。若只算到生成完全部预览截图（22:06:49），则为模型调用 280 次、工具调用 509 次、合计 43,673,843 个 token、实际运行 2 小时 48 分 27 秒。会话记录里每笔实际扣费信用点 `credit` 均为 0（原价参考字段 `original_credit` 合计约 163.76）。页面实测的规模数字细分见[该目录的说明](kimi-k3.2-flash/README.md)。
 - **多轮版 `fable-5.2/`**：是在一个同时做别的事的长对话里改出来的，用量分不开，没有列入。
 
 ## 各版本是怎么做出来的
@@ -432,6 +441,22 @@ Chrome 断网加载后，按创建次数统计了 1328 个人物、47 头牲畜�
 
 [城门街市](qwen4-max/preview/city.jpg) · [孙羊正店](qwen4-max/preview/street.jpg) · [汴河虹桥](qwen4-max/preview/bridge.jpg) · [桥上人物](qwen4-max/preview/figures.jpg) · [漕船与船工](qwen4-max/preview/boat.jpg) · [郊野春色](qwen4-max/preview/country.jpg) · [街市题签](qwen4-max/preview/names.jpg) · [窄屏视图](qwen4-max/preview/mobile.jpg)
 
+### Kimi K3.2 Flash
+
+[打开三维长卷](kimi-k3.2-flash/index.html) · [全卷全景](kimi-k3.2-flash/preview/panorama.jpg) · [使用与构建说明](kimi-k3.2-flash/README.md)
+
+2026-12-23 在 WorkBuddy AI 会话里做的，模型 `kimi-k3.2-flash`，有运行环境，一轮做完，没有人工反馈。输入只有 `PROMPT.md` 和 `ref/`，没有读其他版本的代码。three.js r128 和全卷缩略图复用仓库已有文件，霞鹜文楷另做了 248 KB 子集。方向按原画：左边城门街市，右边郊野春色，缩略图不用翻转。
+
+从收到制作要求到创建 PR（22:19:08），实际运行合计用时 3 小时 0 分 46 秒（中间另有 7 小时 58 分 31 秒无人操作停顿，首尾跨度 10 小时 59 分 16 秒），模型调用 316 次、工具调用 574 次，合计 47,816,985 个 token（输出 571,764，新输入 1,602,725，缓存读取 45,642,496；不含 4 次未写入本机用量记录的自动压缩摘要调用）。若只算到生成完全部预览截图（22:06:49），则为实际运行 2 小时 48 分 27 秒、模型调用 280 次、工具调用 509 次、合计 43,673,843 个 token。会话记录里实际扣费信用点为 0。
+
+静态场景按 9 种材质桶合并成带顶点色的网格，人物、牲口、车轿、船只部件和植被用实例化绘制，一帧 84 次绘制调用、约 276.7 万个三角形。页面实测 1144 个人物（890 个沿路行走/挑担、79 个随车轿、58 个船上船员、15 个纤夫、102 个固定站立或坐定）、100 头牲口、32 辆车轿、25 艘船（12 艘航行、13 艘系泊）、54 座建筑（53 座房屋加城门城楼）和 515 棵树，另有 25 个摊子和 27 把大伞。行人靠右走并做前向/侧向分解避让加位置式动力学（PBD）碰撞分离，非沿街牲口道和田埂路另设建筑与树木走廊。12 艘航船沿河行驶，摇橹和撑篙都有可见船工，4 艘拉纤船配岸上纤夫；过虹桥前放倒人字桅，穿桥后竖起，系泊船拴缆停在岸边不走。
+
+自带 `tools/selftest.mjs` 在本机 Chrome 断网（SwiftShader 软件渲染）下跑了 38 项自动检查，全部通过：包括零外部请求、零运行报错、不自动播放、120 秒模拟里最近间距小于 0.45m 次数为 0、进屋/落水/越出桥栏/车辆入河均为 0、船只不重叠且过桥落桅、27 条路线不穿房跨河、鼠标键盘触屏与模拟手势、导航条和视角面板等。10 张预览截图逐张人工看过，没有在真机 GPU 上测过帧率。已知不足（桥头摊档密集处仍有少数行人走得慢、航船在河道端头折返、放倒的人字桅前伸较长）见[该目录的说明](kimi-k3.2-flash/README.md)。
+
+在仓库根目录运行 `python3 kimi-k3.2-flash/build.py` 可重建离线单页。自查用 `node kimi-k3.2-flash/tools/selftest.mjs`，重新生成预览用 `node kimi-k3.2-flash/tools/preview.mjs`（均需 `playwright-core` 和本机 Chrome）；改动中文文案后可用 `tools/subset_font.py` 重新提取字体子集。
+
+[汴河虹桥](kimi-k3.2-flash/preview/bridge.jpg) · [放桅过桥的漕船](kimi-k3.2-flash/preview/boat.jpg) · [桥上人物](kimi-k3.2-flash/preview/figures.jpg) · [城门街市](kimi-k3.2-flash/preview/city.jpg) · [孙羊正店](kimi-k3.2-flash/preview/names.jpg) · [十千脚店](kimi-k3.2-flash/preview/inn.jpg) · [城门](kimi-k3.2-flash/preview/gate.jpg) · [郊野春色](kimi-k3.2-flash/preview/country.jpg) · [窄屏视图](kimi-k3.2-flash/preview/mobile.jpg)
+
 ## 发布前做过的修复
 
 DeepSeek 没有运行环境，给出的代码原样打开是黑屏。为了能对照观看，发布的 `index.html` 做了一处最小修复，原样的版本保留为 `index.original.html`。
@@ -440,7 +465,7 @@ DeepSeek 没有运行环境，给出的代码原样打开是黑屏。为了能�
 | --- | --- | --- |
 | DeepSeek | 黑屏，`THREE.CapsuleGeometry is not a constructor` | 加一段脚本补 `CapsuleGeometry` |
 
-GPT-6 Astra 的两处渲染修复（实例颜色缓冲初始化、河面抬高）见[上文](#gpt-6-astra)。Claude 各版、两个 Gemini 版、DeepSeek V4.1 Flash、Hy4 Flash 和 Qwen4-Max 的代码没有人工改动；其中 Gemini 4 Carbon 导出的单页是空文件，发布的单页是用它自己的构建脚本重新打包的。
+GPT-6 Astra 的两处渲染修复（实例颜色缓冲初始化、河面抬高）见[上文](#gpt-6-astra)。Claude 各版、两个 Gemini 版、DeepSeek V4.1 Flash、Hy4 Flash、Qwen4-Max 和 Kimi K3.2 Flash 的代码没有人工改动；其中 Gemini 4 Carbon 导出的单页是空文件，发布的单页是用它自己的构建脚本重新打包的。
 
 ### DeepSeek
 

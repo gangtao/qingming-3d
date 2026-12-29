@@ -483,6 +483,10 @@ if(!THREE.CapsuleGeometry){THREE.CapsuleGeometry=function(r,len,capSeg,radSeg){ 
 
 ## 素材和许可
 
-- 原画参照图来自维基共享资源上的故宫本《清明上河图》全卷扫描，原作属于公有领域。
-- 字体是霞鹜文楷（LXGW WenKai），SIL OFL 1.1，页面里只内嵌用到的字。
-- three.js r128，MIT 许可。
+本仓库的代码、文档和预览图采用 [MIT 许可](LICENSE)：可以自由使用、修改和商用，只需在副本中保留版权声明和许可全文。如果方便，欢迎注明出处：Gang Tao，<https://github.com/gangtao/qingming-3d>。
+
+以下第三方素材不在上述许可范围内，各自沿用原来的许可：
+
+- 原画参照图（`ref/` 以及各版导航条用的缩略图）来自维基共享资源上的故宫本《清明上河图》全卷扫描，原作属于公有领域。
+- 字体是霞鹜文楷（LXGW WenKai），[SIL OFL 1.1](licenses/LXGW-WenKai-OFL.txt)，页面里只内嵌用到的字。这些子集只供网页显示；要在别的软件或游戏里用这款字体，请到[字体的官方仓库](https://github.com/lxgw/LxgwWenKai)下载完整版。
+- three.js，[MIT 许可](licenses/three.js-MIT.txt)，多数版本用 r128。
